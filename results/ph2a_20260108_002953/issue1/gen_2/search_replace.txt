@@ -1,0 +1,21 @@
+<NAME>
+enhance_city_selection
+</NAME>
+
+<DESCRIPTION>
+To improve the performance of the model, we need to refine the city selection process by considering additional factors such as proximity to Tokyo and infrastructure development potential. This will enable us to make more informed decisions about which cities to develop into secondary and tertiary cores, ultimately aiding in achieving the desired multi-polarization and reducing Tokyo's over-concentration.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            for c in candidates:
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)
+=======
+            for c in candidates:
+                proximity_factor = 1 / (1 + c.distance_from_tokyo_km / 100)
+                infrastructure_factor = 1 + (c.infrastructure_investment / 100)
+                score = ((c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)) \
+                        * proximity_factor * infrastructure_factor
+>>>>>>> REPLACE
+
+</DIFF>

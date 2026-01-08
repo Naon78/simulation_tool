@@ -1,0 +1,34 @@
+<NAME>
+dynamic_weight_utility
+</NAME>
+
+<DESCRIPTION>
+Introduce dynamic weights for utility calculations that evolve over time based on the policy intensity. This can help better balance migration flows and economic growth by making cities more or less attractive as time progresses, reflecting real-world scenarios where government policies take time to influence perceptions and choices.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        tokyo_income = base_income_tokyo * (1 + tokyo_productivity_premium * tokyo_firm_ratio)
+=======
+        utility_weight_adjustment = 1 + policy_intensity * 0.1
+        tokyo_income = base_income_tokyo * (1 + tokyo_productivity_premium * tokyo_firm_ratio) * utility_weight_adjustment
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+dynamic_policy_weighting
+</NAME>
+
+<DESCRIPTION>
+Introduce dynamic policy weighting by adjusting regional utility based on policy intensity. This evolution reflects the idea that policies gradually affect regional attractiveness, allowing for a nuanced control over migration patterns and growth.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            utility = income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty
+=======
+            utility = (income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty) * utility_weight_adjustment
+>>>>>>> REPLACE
+
+</DIFF>

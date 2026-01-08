@@ -1,0 +1,110 @@
+Looking at the error, it seems the SEARCH block didn't match exactly. Let me try a more focused edit that targets specific parts of the code:
+
+<NAME>
+improve_policy_and_migration_effects
+</NAME>
+
+<DESCRIPTION>
+This edit improves the ABM model by:
+1. Adding stronger policy effects to selected cities' utility calculations
+2. Increasing the utility boost for selected cities from 2% to a more meaningful amount based on policy investment
+3. Fixing the timestep calculation to properly track simulation progress
+4. Adjusting migration parameters to encourage more Tokyo outflow to selected regional cities
+5. Adding remote work income boost for regional cities (allows earning Tokyo wages while living regionally)
+
+These changes should improve Tokyo population reduction while maintaining economic growth.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        city_utils = {}
+        for c in candidates:
+            firm_ratio = c.firms / max(1, total_firms)
+            income = base_income_regional * (1 + 0.10 * firm_ratio)
+            congestion = min(1.0, c.population / 10000000.0)
+            amenity = c.universities / 10.0
+            utility = income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                utility *= 1.02
+            city_utils[c.name] = utility
+=======
+        # Policy intensity grows over time (0 to 1 over 120 months)
+        policy_intensity = min(1.0, current_timestep / 120.0)
+
+        city_utils = {}
+        for c in candidates:
+            firm_ratio = c.firms / max(1, total_firms)
+            income = base_income_regional * (1 + 0.10 * firm_ratio)
+            congestion = min(1.0, c.population / 10000000.0)
+            amenity = c.universities / 10.0
+            utility = income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty
+
+            # Strong policy effects for selected cities
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                # Infrastructure: reduces effective housing cost
+                infra_bonus = 25000 * policy_intensity
+                # University: boosts amenity
+                uni_bonus = 20000 * policy_intensity
+                # Remote work: allows earning partial Tokyo wages
+                remote_income_boost = (tokyo_income - income) * 0.3 * policy_intensity
+                # Tax incentive: direct income boost
+                tax_bonus = 15000 * policy_intensity
+
+                # Secondary city gets full bonus, tertiary gets 80%
+                multiplier = 1.0 if c.is_selected_as_secondary else 0.8
+                utility += (infra_bonus + uni_bonus + remote_income_boost + tax_bonus) * multiplier
+
+            city_utils[c.name] = utility
+=======
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        model_params = self.config.get('model_params', {}).get('abm', {})
+        max_monthly_change = 0.012
+
+        tokyo = copy_city(state.tokyo)
+=======
+        model_params = self.config.get('model_params', {}).get('abm', {})
+        max_monthly_change = 0.012
+        current_timestep = state.timestep + 1
+
+        tokyo = copy_city(state.tokyo)
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # 移住フロー計算
+        migration_sensitivity = model_params.get('migration_sensitivity', 0.00001)
+        consideration_rate = model_params.get('consideration_rate', 0.01)
+        max_migration_share = min(model_params.get('max_migration_share', 0.01), max_monthly_change)
+=======
+        # 移住フロー計算 - increased rates for faster redistribution
+        migration_sensitivity = model_params.get('migration_sensitivity', 0.000005)
+        consideration_rate = model_params.get('consideration_rate', 0.02)
+        max_migration_share = min(model_params.get('max_migration_share', 0.008), max_monthly_change)
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Policy cost (explicit)
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0)
+=======
+        # Policy cost (explicit) - using current_timestep already defined
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        new_state = MultiCitySimulationState(
+            year=state.year + (state.timestep + 1) // 12,
+            timestep=(state.timestep + 1) % 360,
+=======
+        new_state = MultiCitySimulationState(
+            year=state.year + current_timestep // 12,
+            timestep=current_timestep,
+>>>>>>> REPLACE
+</DIFF>

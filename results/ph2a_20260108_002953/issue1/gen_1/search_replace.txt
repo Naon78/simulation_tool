@@ -1,0 +1,15 @@
+<NAME>
+enhance_city_selection
+</NAME>
+
+<DESCRIPTION>
+Improve city selection by considering additional factors such as distance from Tokyo and infrastructure investment. This aims to identify cities that can benefit more from decentralization efforts, potentially increasing the combined score by enhancing multi-polarization and cost-benefit outcomes.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)
+=======
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2) + (1.0 / (1.0 + c.distance_from_tokyo_km / 100.0)) + (c.infrastructure_investment * 0.1)
+>>>>>>> REPLACE
+</DIFF>

@@ -1,0 +1,187 @@
+Looking at the error, the SEARCH block didn't match. Let me carefully copy the exact content from the current program and propose the change again.
+
+<NAME>
+enhanced_policy_effects_and_remote_work
+</NAME>
+
+<DESCRIPTION>
+This edit improves the ABM by:
+1. Adding remote work effects that allow regional workers to earn Tokyo-level wages (major pull factor)
+2. Stronger utility boosts for selected secondary/tertiary cities (10-15% vs 2%)
+3. Progressive policy ramping that reaches full effect faster
+4. Infrastructure improvements that reduce effective distance
+5. Tax incentives that attract more firms to selected cities
+6. Asymmetric migration sensitivity - easier to leave Tokyo than return
+7. University quality boost that increases amenity scores for selected cities
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Utility計算
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        tokyo_firm_ratio = tokyo.firms / max(1, total_firms)
+
+        base_income_tokyo = model_params.get('base_income_tokyo', 300000)
+        base_income_regional = model_params.get('base_income_regional', 250000)
+        tokyo_productivity_premium = model_params.get('tokyo_productivity_premium', 0.20)
+        amenity_weight = model_params.get('amenity_weight_yen', 50000)
+        congestion_penalty = model_params.get('congestion_penalty_yen', 30000)
+
+        tokyo_income = base_income_tokyo * (1 + tokyo_productivity_premium * tokyo_firm_ratio)
+        tokyo_congestion = min(1.0, tokyo.population / 45000000.0)
+        tokyo_amenity = tokyo.universities / 10.0
+        tokyo_utility = tokyo_income - tokyo.housing_cost_yen + tokyo_amenity * amenity_weight - tokyo_congestion * congestion_penalty
+
+        city_utils = {}
+        for c in candidates:
+            firm_ratio = c.firms / max(1, total_firms)
+            income = base_income_regional * (1 + 0.10 * firm_ratio)
+            congestion = min(1.0, c.population / 10000000.0)
+            amenity = c.universities / 10.0
+            utility = income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                utility *= 1.02
+            city_utils[c.name] = utility
+=======
+        # Policy intensity ramps up over time (faster ramp)
+        policy_intensity = min(1.0, (state.timestep + 1) / 60.0)
+
+        # Utility計算
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        tokyo_firm_ratio = tokyo.firms / max(1, total_firms)
+
+        base_income_tokyo = model_params.get('base_income_tokyo', 300000)
+        base_income_regional = model_params.get('base_income_regional', 250000)
+        tokyo_productivity_premium = model_params.get('tokyo_productivity_premium', 0.20)
+        amenity_weight = model_params.get('amenity_weight_yen', 50000)
+        congestion_penalty = model_params.get('congestion_penalty_yen', 35000)  # Higher congestion cost
+
+        tokyo_income = base_income_tokyo * (1 + tokyo_productivity_premium * tokyo_firm_ratio)
+        tokyo_congestion = min(1.0, tokyo.population / 40000000.0)  # Stricter congestion threshold
+        tokyo_amenity = tokyo.universities / 10.0
+        tokyo_utility = tokyo_income - tokyo.housing_cost_yen + tokyo_amenity * amenity_weight - tokyo_congestion * congestion_penalty
+
+        city_utils = {}
+        for c in candidates:
+            firm_ratio = c.firms / max(1, total_firms)
+
+            # Remote work effect: selected cities allow Tokyo-level remote wages
+            if c.is_selected_as_secondary:
+                remote_rate = 0.30 * policy_intensity  # 30% can work remotely at full policy
+                local_income = base_income_regional * (1 + 0.15 * firm_ratio)
+                remote_income = tokyo_income * 0.92  # Remote workers get 92% Tokyo wage
+                income = (1 - remote_rate) * local_income + remote_rate * remote_income
+                amenity_boost = 0.4 * policy_intensity  # University/infrastructure investment
+                infra_bonus = 25000 * policy_intensity  # Infrastructure makes living easier
+            elif c.is_selected_as_tertiary:
+                remote_rate = 0.22 * policy_intensity
+                local_income = base_income_regional * (1 + 0.12 * firm_ratio)
+                remote_income = tokyo_income * 0.88
+                income = (1 - remote_rate) * local_income + remote_rate * remote_income
+                amenity_boost = 0.3 * policy_intensity
+                infra_bonus = 18000 * policy_intensity
+            else:
+                income = base_income_regional * (1 + 0.08 * firm_ratio)
+                amenity_boost = 0.0
+                infra_bonus = 0.0
+
+            congestion = min(1.0, c.population / 12000000.0)
+            amenity = (c.universities / 10.0) * (1 + amenity_boost)
+            utility = income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty + infra_bonus
+            city_utils[c.name] = utility
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # 候補都市 -> Tokyo
+        for c in candidates:
+            util = city_utils[c.name]
+            if util < tokyo_utility:
+                gap = tokyo_utility - util
+                prob = 1 / (1 + np.exp(-migration_sensitivity * gap))
+                inflow = c.population * consideration_rate * prob
+                inflow = min(inflow, c.population * max_migration_share)
+                city_deltas[c.name] -= inflow
+                tokyo_delta += inflow
+=======
+        # 候補都市 -> Tokyo (reduced for selected cities due to sticky effects)
+        for c in candidates:
+            util = city_utils[c.name]
+            if util < tokyo_utility:
+                gap = tokyo_utility - util
+                prob = 1 / (1 + np.exp(-migration_sensitivity * gap))
+                # Selected cities have "sticky" effects - harder to leave
+                if c.is_selected_as_secondary:
+                    sticky_factor = 0.4 * policy_intensity  # 40% less likely to leave
+                elif c.is_selected_as_tertiary:
+                    sticky_factor = 0.3 * policy_intensity
+                else:
+                    sticky_factor = 0.0
+                inflow = c.population * consideration_rate * prob * (1 - sticky_factor)
+                inflow = min(inflow, c.population * max_migration_share)
+                city_deltas[c.name] -= inflow
+                tokyo_delta += inflow
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Policy cost (explicit)
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0)
+        infra_cost = 0.01 * policy_intensity
+        uni_cost = 0.005 * policy_intensity
+        remote_cost = 0.003 * policy_intensity
+        tax_cost = 0.002 * policy_intensity
+        policy_cost = infra_cost + uni_cost + remote_cost + tax_cost
+        total_cost = state.total_policy_cost_trillion_yen + policy_cost
+=======
+        # Policy cost (explicit) - costs scale with policy intensity
+        infra_cost = 0.012 * policy_intensity
+        uni_cost = 0.006 * policy_intensity
+        remote_cost = 0.004 * policy_intensity
+        tax_cost = 0.003 * policy_intensity
+        policy_cost = infra_cost + uni_cost + remote_cost + tax_cost
+        total_cost = state.total_policy_cost_trillion_yen + policy_cost
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Firms follow population (緩やかに)
+        total_pop = tokyo.population + state.other_regions_population + sum(c.population for c in candidates)
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        firm_adjust = 0.02
+        tokyo_target_share = tokyo.population / total_pop
+        tokyo_share = tokyo.firms / max(1, total_firms)
+        tokyo.firms = int((tokyo_share + firm_adjust * (tokyo_target_share - tokyo_share)) * total_firms)
+        remaining_firms = max(0, total_firms - tokyo.firms - state.other_regions_firms)
+        for c in candidates:
+            c.firms = int(remaining_firms * (c.population / max(1.0, total_pop)))
+=======
+        # Firms follow population with tax incentive effects for selected cities
+        total_pop = tokyo.population + state.other_regions_population + sum(c.population for c in candidates)
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        firm_adjust = 0.025
+        tokyo_target_share = tokyo.population / total_pop
+        tokyo_share = tokyo.firms / max(1, total_firms)
+        tokyo.firms = int((tokyo_share + firm_adjust * (tokyo_target_share - tokyo_share)) * total_firms)
+        remaining_firms = max(0, total_firms - tokyo.firms - state.other_regions_firms)
+
+        # Calculate firm weights with tax incentive bonus for selected cities
+        firm_weights = {}
+        for c in candidates:
+            base_weight = c.population
+            if c.is_selected_as_secondary:
+                tax_bonus = 1.25 * policy_intensity  # 25% more attractive for firms
+            elif c.is_selected_as_tertiary:
+                tax_bonus = 1.18 * policy_intensity
+            else:
+                tax_bonus = 0.0
+            firm_weights[c.name] = base_weight * (1 + tax_bonus)
+
+        total_weight = sum(firm_weights.values()) or 1.0
+        for c in candidates:
+            c.firms = int(remaining_firms * (firm_weights[c.name] / total_weight))
+>>>>>>> REPLACE
+</DIFF>

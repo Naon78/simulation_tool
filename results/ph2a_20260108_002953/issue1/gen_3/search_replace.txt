@@ -1,0 +1,20 @@
+<NAME>
+improve_city_selection_process
+</NAME>
+
+<DESCRIPTION>
+Enhance the city selection process by factoring in additional parameters like regional characteristics and distance from Tokyo. This change aims to choose cities that have strategic advantages beyond just population, GDP, and university count, potentially improving the overall combined score by fostering growth in cities with unique strengths or strategic locations.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            for c in candidates:
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)
+=======
+            for c in candidates:
+                regional_factor = c.regional_characteristics.get('economic_potential', 1.0)
+                distance_factor = 1 / (1 + 0.01 * c.distance_from_tokyo_km)
+                score = ((c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)) * regional_factor * distance_factor
+>>>>>>> REPLACE
+
+</DIFF>

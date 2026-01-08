@@ -1,0 +1,42 @@
+<NAME>
+dynamic_agglomeration_congestion
+</NAME>
+
+<DESCRIPTION>
+Incorporate dynamic modeling of agglomeration economies and congestion costs to improve the realism of city productivity calculations. This introduces diminishing returns for agglomeration benefits and increased congestion costs as Tokyo's population share increases. By dynamically adjusting these factors, the model can better simulate real-world urban dynamics, which may lead to more effective policy interventions and improved combined scores.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        tokyo_productivity = 1.0 + hq_premium_max * tokyo_hq_ratio + hc_premium_scale * (tokyo_hc - 0.75)
+=======
+        # Agglomeration economies with diminishing returns
+        agglomeration_elasticity = model_params.get('agglomeration_elasticity', 0.04)
+        tokyo_density = tokyo.population / 2194.0  # Tokyo area in km²
+        agglomeration_benefit = agglomeration_elasticity * np.log(max(1.0, tokyo_density / 1000.0))
+
+        # Congestion costs (negative externality from over-concentration)
+        congestion_threshold = model_params.get('congestion_threshold', 0.30)
+        congestion_penalty = max(0, (tokyo_pop_share - congestion_threshold)) * 0.15
+
+        tokyo_productivity = 1.0 + hq_premium_max * tokyo_hq_ratio + hc_premium_scale * (tokyo_hc - 0.75) + agglomeration_benefit - congestion_penalty
+>>>>>>> REPLACE
+</DIFF>
+
+<NAME>
+real_wage_migration_flow
+</NAME>
+
+<DESCRIPTION>
+Adjust migration flow calculations to consider real wages, including cost of living, which provides a more accurate depiction of migration incentives. This change reflects the attractiveness of cities based on real income, potentially improving the allocation of labor and the combined score.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            wage_gap = (city_wage[c.name] - tokyo_wage)
+            wage_attract = (wage_gap / wage_gap_norm) * wage_attract_scale
+=======
+            real_wage_gap = city_real_wage[c.name] - tokyo_real_wage
+            wage_attract = (real_wage_gap / wage_gap_norm) * wage_attract_scale * 1.5
+>>>>>>> REPLACE
+</DIFF>

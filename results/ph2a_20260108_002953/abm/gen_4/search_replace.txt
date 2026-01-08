@@ -1,0 +1,34 @@
+<NAME>
+select_most_connected_cities
+</NAME>
+
+<DESCRIPTION>
+Modify the city selection criteria to include a network effect metric. This accounts for connectivity and regional influence, which can improve city selection for development. By incorporating a metric that measures the connectivity of candidate cities, we prioritize those with higher potential for regional development and influence.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.1)
+=======
+                network_effect = c.regional_characteristics.get('network_effect', 0.0)
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.1) + network_effect
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+enhance_secondary_tertiary_utilities
+</NAME>
+
+<DESCRIPTION>
+Enhance utility calculations for secondary and tertiary cities to further incentivize migration. By increasing the utility multiplier for selected cities, we can attract a larger share of the population from Tokyo, supporting our goal to reduce Tokyo's concentration and improve the multi-polarization index.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                utility *= 1.02
+=======
+                utility *= 1.05
+>>>>>>> REPLACE
+
+</DIFF>

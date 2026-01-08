@@ -1,0 +1,41 @@
+<NAME>
+select_cities_by_potential
+</NAME>
+
+<DESCRIPTION>
+Improve city selection by considering both GDP and growth potential, rather than just current GDP. This approach will help identify cities with not only large economies but also significant potential for expansion, facilitating more balanced regional development.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            # Simple baseline: select by GDP (Shinka should improve this)
+=======
+            # Improved selection: consider GDP and growth potential
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+                state.candidate_cities,
+                key=lambda c: c.gdp,
+=======
+                state.candidate_cities,
+                key=lambda c: c.gdp * (1 + c.population / total_population),
+>>>>>>> REPLACE
+</DIFF>
+
+<NAME>
+policy_allocation
+</NAME>
+
+<DESCRIPTION>
+Enhance policy allocation by dynamically adjusting investments based on city-specific needs and current economic indicators. This targeted approach ensures that infrastructure and university investments are more efficiently allocated to stimulate growth.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                step_cost = (infra_cost + uni_cost) / 360  # Spread over 30 years monthly
+=======
+                # Adjust costs based on city size
+                city_scale_factor = city.population / total_population
+                step_cost = ((infra_cost * city_scale_factor) + (uni_cost * (1 - city_scale_factor))) / 360
+>>>>>>> REPLACE
+</DIFF>

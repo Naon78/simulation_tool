@@ -1,0 +1,25 @@
+<NAME>
+step_and_diversity_index
+</NAME>
+
+<DESCRIPTION>
+Introduce a city diversity index within the `step` function to measure economic and demographic diversity. This index can be used to influence migration and policy decisions, promoting resilience and adaptability. The diversity index is calculated based on a combination of economic sectors and population demographics.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 1: Enhanced City Selection (multi-criteria) ===
+=======
+        # === STEP 1: Calculate City Diversity Index ===
+        def calculate_diversity_index(city):
+            # Example diversity metric: balance of economic sectors and demographics
+            sector_diversity = (city.gdp / city.population) * (1 / (1 + city.universities))
+            demographic_diversity = city.population / (1 + city.firms)
+            return sector_diversity * demographic_diversity
+
+        city_diversity_indices = {city.name: calculate_diversity_index(city) for city in state.candidate_cities}
+
+        # === STEP 2: Enhanced City Selection (multi-criteria) ===
+>>>>>>> REPLACE
+
+</DIFF>

@@ -1,0 +1,39 @@
+<NAME>
+dynamic_policy_intensity
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic policy intensity based on the balance of migration flows. This change aims to adjust policies dynamically to achieve a better balance between cities. By linking policy intensity with migration flows, the model can adapt more responsively to changing conditions, potentially improving outcomes.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0)
+=======
+        # Dynamic policy intensity based on migration balance
+        migration_balance = abs(tokyo_delta) / max(1.0, tokyo.population)
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0) * (1 + migration_balance)
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+dynamic_weight_adjustment
+</NAME>
+
+<DESCRIPTION>
+Adjust utility weight dynamically by considering migration flows and city selection status. This change aims to enhance decision-making by factoring in the degree of city attractiveness and migration dynamics.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                utility *= 1.02
+=======
+            # Dynamic utility adjustment based on city selection and migration flows
+            selection_bonus = 1.02 if c.is_selected_as_secondary or c.is_selected_as_tertiary else 1.0
+            migration_impact = 1 + (c.net_migration_flow / max(1.0, c.population)) * 0.01
+            utility *= selection_bonus * migration_impact
+>>>>>>> REPLACE
+
+</DIFF>

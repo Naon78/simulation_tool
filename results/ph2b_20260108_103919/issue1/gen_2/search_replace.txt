@@ -1,0 +1,22 @@
+<NAME>
+dynamic_policy_cost
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic policy cost adjustment mechanism that varies based on the economic performance of selected cities. This aims to optimize the allocation of resources and improve the effectiveness of policies over time. By dynamically adjusting policy costs, the simulation can better reflect real-world conditions where resource allocation is contingent on economic outcomes.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        infra_cost = 0.008 * policy_intensity
+        uni_cost = 0.006 * policy_intensity
+        tax_cost = 0.004 * policy_intensity
+=======
+        # Dynamic policy cost adjustment based on city GDP growth performance
+        gdp_growth_factor = sum(city_productivity[c.name] for c in candidates) / len(candidates)
+        infra_cost = 0.008 * policy_intensity * gdp_growth_factor
+        uni_cost = 0.006 * policy_intensity * gdp_growth_factor
+        tax_cost = 0.004 * policy_intensity * gdp_growth_factor
+>>>>>>> REPLACE
+
+</DIFF>

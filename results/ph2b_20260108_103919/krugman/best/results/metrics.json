@@ -1,0 +1,225 @@
+{
+    "combined_score": 59.127702050402185,
+    "std_score": 7.105427357601002e-15,
+    "num_runs": 3,
+    "all_runs": [
+        {
+            "combined_score": 59.12770205040219,
+            "tokyo_share_change": -0.02194059676562321,
+            "multi_polarization_index": 0.15113531521683365,
+            "new_core_growth_index": 1.579436871706886,
+            "new_core_growth_score": 15.79436871706886,
+            "literature_score_scaled": 43.333333333333336,
+            "literature_compliance_score": 26.0,
+            "agglomeration_quality": 10.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 5.0,
+            "bidirectional_mobility": 5.0,
+            "policy_continuity": 5.0,
+            "gdp_growth_rate_annual": 0.019330804582775363,
+            "policy_cost_trillion": 5.983333333333317,
+            "cost_benefit_ratio": 63.496380094109234,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "aichi",
+            "final_tertiary_city": "osaka",
+            "selected_cities": [
+                {
+                    "name": "aichi",
+                    "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                    "role": "\u7b2c2\u90fd\u5e02",
+                    "population": 7867662.732397161,
+                    "share": 0.0702993787814928
+                },
+                {
+                    "name": "osaka",
+                    "display_name": "\u5927\u962a\u5e9c",
+                    "role": "\u7b2c3\u90fd\u5e02",
+                    "population": 9046877.732839791,
+                    "share": 0.08083593643534087
+                }
+            ],
+            "policy_summary": {
+                "selected_cities": [
+                    {
+                        "name": "aichi",
+                        "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                        "role": "\u7b2c2\u90fd\u5e02",
+                        "population": 7867662.732397161,
+                        "share": 0.0702993787814928
+                    },
+                    {
+                        "name": "osaka",
+                        "display_name": "\u5927\u962a\u5e9c",
+                        "role": "\u7b2c3\u90fd\u5e02",
+                        "population": 9046877.732839791,
+                        "share": 0.08083593643534087
+                    }
+                ],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {}
+            }
+        },
+        {
+            "combined_score": 59.12770205040219,
+            "tokyo_share_change": -0.02194059676562321,
+            "multi_polarization_index": 0.15113531521683365,
+            "new_core_growth_index": 1.579436871706886,
+            "new_core_growth_score": 15.79436871706886,
+            "literature_score_scaled": 43.333333333333336,
+            "literature_compliance_score": 26.0,
+            "agglomeration_quality": 10.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 5.0,
+            "bidirectional_mobility": 5.0,
+            "policy_continuity": 5.0,
+            "gdp_growth_rate_annual": 0.019330804582775363,
+            "policy_cost_trillion": 5.983333333333317,
+            "cost_benefit_ratio": 63.496380094109234,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "aichi",
+            "final_tertiary_city": "osaka",
+            "selected_cities": [
+                {
+                    "name": "aichi",
+                    "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                    "role": "\u7b2c2\u90fd\u5e02",
+                    "population": 7867662.732397161,
+                    "share": 0.0702993787814928
+                },
+                {
+                    "name": "osaka",
+                    "display_name": "\u5927\u962a\u5e9c",
+                    "role": "\u7b2c3\u90fd\u5e02",
+                    "population": 9046877.732839791,
+                    "share": 0.08083593643534087
+                }
+            ],
+            "policy_summary": {
+                "selected_cities": [
+                    {
+                        "name": "aichi",
+                        "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                        "role": "\u7b2c2\u90fd\u5e02",
+                        "population": 7867662.732397161,
+                        "share": 0.0702993787814928
+                    },
+                    {
+                        "name": "osaka",
+                        "display_name": "\u5927\u962a\u5e9c",
+                        "role": "\u7b2c3\u90fd\u5e02",
+                        "population": 9046877.732839791,
+                        "share": 0.08083593643534087
+                    }
+                ],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {}
+            }
+        },
+        {
+            "combined_score": 59.12770205040219,
+            "tokyo_share_change": -0.02194059676562321,
+            "multi_polarization_index": 0.15113531521683365,
+            "new_core_growth_index": 1.579436871706886,
+            "new_core_growth_score": 15.79436871706886,
+            "literature_score_scaled": 43.333333333333336,
+            "literature_compliance_score": 26.0,
+            "agglomeration_quality": 10.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 5.0,
+            "bidirectional_mobility": 5.0,
+            "policy_continuity": 5.0,
+            "gdp_growth_rate_annual": 0.019330804582775363,
+            "policy_cost_trillion": 5.983333333333317,
+            "cost_benefit_ratio": 63.496380094109234,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "aichi",
+            "final_tertiary_city": "osaka",
+            "selected_cities": [
+                {
+                    "name": "aichi",
+                    "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                    "role": "\u7b2c2\u90fd\u5e02",
+                    "population": 7867662.732397161,
+                    "share": 0.0702993787814928
+                },
+                {
+                    "name": "osaka",
+                    "display_name": "\u5927\u962a\u5e9c",
+                    "role": "\u7b2c3\u90fd\u5e02",
+                    "population": 9046877.732839791,
+                    "share": 0.08083593643534087
+                }
+            ],
+            "policy_summary": {
+                "selected_cities": [
+                    {
+                        "name": "aichi",
+                        "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                        "role": "\u7b2c2\u90fd\u5e02",
+                        "population": 7867662.732397161,
+                        "share": 0.0702993787814928
+                    },
+                    {
+                        "name": "osaka",
+                        "display_name": "\u5927\u962a\u5e9c",
+                        "role": "\u7b2c3\u90fd\u5e02",
+                        "population": 9046877.732839791,
+                        "share": 0.08083593643534087
+                    }
+                ],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {}
+            }
+        }
+    ],
+    "policy_summary_example": {
+        "selected_cities": [
+            {
+                "name": "aichi",
+                "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                "role": "\u7b2c2\u90fd\u5e02",
+                "population": 7867662.732397161,
+                "share": 0.0702993787814928
+            },
+            {
+                "name": "osaka",
+                "display_name": "\u5927\u962a\u5e9c",
+                "role": "\u7b2c3\u90fd\u5e02",
+                "population": 9046877.732839791,
+                "share": 0.08083593643534087
+            }
+        ],
+        "infrastructure_investment": {},
+        "university_policy": {},
+        "remote_work_policy": {},
+        "tax_incentives": {},
+        "policy_outputs": {}
+    },
+    "selected_cities_example": [
+        {
+            "name": "aichi",
+            "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+            "role": "\u7b2c2\u90fd\u5e02",
+            "population": 7867662.732397161,
+            "share": 0.0702993787814928
+        },
+        {
+            "name": "osaka",
+            "display_name": "\u5927\u962a\u5e9c",
+            "role": "\u7b2c3\u90fd\u5e02",
+            "population": 9046877.732839791,
+            "share": 0.08083593643534087
+        }
+    ],
+    "execution_time_mean": 0.02327901404350996,
+    "execution_time_std": 0.0002841921505792043
+}

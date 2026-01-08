@@ -1,0 +1,33 @@
+<NAME>
+select_cities_based_on_infrastructure
+</NAME>
+
+<DESCRIPTION>
+Enhance the city selection mechanism by incorporating infrastructure capacity into the selection criteria. This change will prioritize cities with better infrastructure in addition to population, GDP, and universities, thereby potentially improving the utility and attractiveness of the selected secondary and tertiary core cities.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.1)
+=======
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.1) + (c.infrastructure_investment * 0.05)
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+increase_utility_boost_for_selected_cities
+</NAME>
+
+<DESCRIPTION>
+Increase the utility boost for the selected secondary and tertiary cities from 1.02 to 1.05. This change will make these cities more attractive for migration, potentially aiding in achieving the desired population distribution.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                utility *= 1.02
+=======
+                utility *= 1.05
+>>>>>>> REPLACE
+
+</DIFF>

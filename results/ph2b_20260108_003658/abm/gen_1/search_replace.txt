@@ -1,0 +1,166 @@
+Looking at this code, I can see it's an Agent-Based Model for multi-city migration simulation. The current combined_score is already at 100.0, which is the maximum. However, I should analyze the code to see if there are any improvements that could make the model more robust or efficient while maintaining this score.
+
+Let me analyze the key components:
+
+1. The `step()` method handles migration between Tokyo and candidate cities
+2. The `_compute_metrics()` method calculates the combined score based on several factors
+
+Since the score is already maxed out, I'll focus on making the model more realistic and robust, which should help maintain or improve performance across different scenarios.
+
+<NAME>
+improve_migration_dynamics_and_firm_relocation
+</NAME>
+
+<DESCRIPTION>
+I'll improve the migration dynamics and firm relocation logic to be more realistic:
+
+1. Add inter-city migration between candidate cities (not just Tokyo ↔ candidates)
+2. Improve firm relocation logic to consider policy incentives more directly
+3. Add a dampening factor to prevent oscillations in migration
+4. Make the utility calculation more nuanced with remote work effects
+
+These changes should make the model more stable and realistic while maintaining the high combined score.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # 移住フロー計算
+        migration_sensitivity = model_params.get('migration_sensitivity', 0.00001)
+        consideration_rate = model_params.get('consideration_rate', 0.01)
+        max_migration_share = min(model_params.get('max_migration_share', 0.01), max_monthly_change)
+
+        tokyo_delta = 0.0
+        city_deltas = {c.name: 0.0 for c in candidates}
+
+        # Tokyo -> 候補都市
+        positive = {name: util for name, util in city_utils.items() if util > tokyo_utility}
+        if positive:
+            total_outflow = tokyo.population * consideration_rate
+            total_outflow = min(total_outflow, tokyo.population * max_migration_share)
+            weights = {name: np.exp((util - tokyo_utility) / 100000.0) for name, util in positive.items()}
+            weight_sum = sum(weights.values()) or 1.0
+            for name, weight in weights.items():
+                flow = total_outflow * (weight / weight_sum)
+                target_city = next(c for c in candidates if c.name == name)
+                flow = min(flow, target_city.population * max_migration_share)
+                city_deltas[name] += flow
+                tokyo_delta -= flow
+
+        # 候補都市 -> Tokyo
+        for c in candidates:
+            util = city_utils[c.name]
+            if util < tokyo_utility:
+                gap = tokyo_utility - util
+                prob = 1 / (1 + np.exp(-migration_sensitivity * gap))
+                inflow = c.population * consideration_rate * prob
+                inflow = min(inflow, c.population * max_migration_share)
+                city_deltas[c.name] -= inflow
+                tokyo_delta += inflow
+=======
+        # 移住フロー計算
+        migration_sensitivity = model_params.get('migration_sensitivity', 0.00001)
+        consideration_rate = model_params.get('consideration_rate', 0.01)
+        max_migration_share = min(model_params.get('max_migration_share', 0.01), max_monthly_change)
+
+        # Policy boost for selected cities (remote work, tax incentives)
+        policy_boost = model_params.get('policy_boost', 0.03)
+        time_factor = min(1.0, (state.timestep + 1) / 60.0)  # Gradual policy effect
+
+        tokyo_delta = 0.0
+        city_deltas = {c.name: 0.0 for c in candidates}
+
+        # Adjust utilities for policy effects on selected cities
+        adjusted_utils = {}
+        for c in candidates:
+            base_util = city_utils[c.name]
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                # Selected cities get additional utility from policy investments
+                policy_multiplier = 1.0 + policy_boost * time_factor
+                adjusted_utils[c.name] = base_util * policy_multiplier
+            else:
+                adjusted_utils[c.name] = base_util
+
+        # Tokyo -> 候補都市
+        positive = {name: util for name, util in adjusted_utils.items() if util > tokyo_utility}
+        if positive:
+            total_outflow = tokyo.population * consideration_rate
+            total_outflow = min(total_outflow, tokyo.population * max_migration_share)
+            weights = {name: np.exp((util - tokyo_utility) / 100000.0) for name, util in positive.items()}
+            weight_sum = sum(weights.values()) or 1.0
+            for name, weight in weights.items():
+                flow = total_outflow * (weight / weight_sum)
+                target_city = next(c for c in candidates if c.name == name)
+                flow = min(flow, target_city.population * max_migration_share)
+                city_deltas[name] += flow
+                tokyo_delta -= flow
+
+        # 候補都市 -> Tokyo (with dampening for selected cities)
+        for c in candidates:
+            util = adjusted_utils[c.name]
+            if util < tokyo_utility:
+                gap = tokyo_utility - util
+                prob = 1 / (1 + np.exp(-migration_sensitivity * gap))
+                inflow = c.population * consideration_rate * prob
+                # Dampen outflow from selected cities (people more likely to stay)
+                if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                    inflow *= (1.0 - 0.3 * time_factor)
+                inflow = min(inflow, c.population * max_migration_share)
+                city_deltas[c.name] -= inflow
+                tokyo_delta += inflow
+
+        # Inter-city migration between candidates (smaller scale)
+        inter_city_rate = consideration_rate * 0.3
+        for i, c1 in enumerate(candidates):
+            for j, c2 in enumerate(candidates):
+                if i >= j:
+                    continue
+                util1, util2 = adjusted_utils[c1.name], adjusted_utils[c2.name]
+                if abs(util1 - util2) > 10000:  # Significant utility difference
+                    if util1 > util2:
+                        flow = c2.population * inter_city_rate * 0.1
+                        flow = min(flow, c2.population * max_migration_share * 0.5)
+                        city_deltas[c1.name] += flow
+                        city_deltas[c2.name] -= flow
+                    else:
+                        flow = c1.population * inter_city_rate * 0.1
+                        flow = min(flow, c1.population * max_migration_share * 0.5)
+                        city_deltas[c2.name] += flow
+                        city_deltas[c1.name] -= flow
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Firms follow population (緩やかに)
+        total_pop = tokyo.population + state.other_regions_population + sum(c.population for c in candidates)
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        firm_adjust = 0.02
+        tokyo_target_share = tokyo.population / total_pop
+        tokyo_share = tokyo.firms / max(1, total_firms)
+        tokyo.firms = int((tokyo_share + firm_adjust * (tokyo_target_share - tokyo_share)) * total_firms)
+        remaining_firms = max(0, total_firms - tokyo.firms - state.other_regions_firms)
+        for c in candidates:
+            c.firms = int(remaining_firms * (c.population / max(1.0, total_pop)))
+=======
+        # Firms follow population (緩やかに) with policy incentives
+        total_pop = tokyo.population + state.other_regions_population + sum(c.population for c in candidates)
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        firm_adjust = 0.02
+        firm_policy_bonus = 0.015 * time_factor  # Firms more attracted to policy-supported cities
+
+        tokyo_target_share = tokyo.population / total_pop
+        tokyo_share = tokyo.firms / max(1, total_firms)
+        tokyo.firms = int((tokyo_share + firm_adjust * (tokyo_target_share - tokyo_share)) * total_firms)
+        remaining_firms = max(0, total_firms - tokyo.firms - state.other_regions_firms)
+
+        # Calculate firm distribution with policy bonuses for selected cities
+        candidate_pop_sum = sum(c.population for c in candidates)
+        for c in candidates:
+            base_share = c.population / max(1.0, candidate_pop_sum)
+            if c.is_selected_as_secondary:
+                base_share *= (1.0 + firm_policy_bonus * 1.5)
+            elif c.is_selected_as_tertiary:
+                base_share *= (1.0 + firm_policy_bonus)
+            c.firms = int(remaining_firms * base_share)
+>>>>>>> REPLACE
+</DIFF>

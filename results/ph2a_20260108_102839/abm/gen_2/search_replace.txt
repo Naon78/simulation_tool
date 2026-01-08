@@ -1,0 +1,47 @@
+<NAME>
+prioritize_infrastructure_investment
+</NAME>
+
+<DESCRIPTION>
+To make selected cities more attractive and reduce Tokyo over-concentration, increase the policy cost allocation to infrastructure in selected cities. This adjustment should enhance their market access, thereby increasing their utility and attracting more migration flows. I'll increase the infrastructure investment rate for these selected cities in the policy cost section.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        infra_cost = 0.01 * policy_intensity
+=======
+        infra_cost = 0.015 * policy_intensity if (c.is_selected_as_secondary or c.is_selected_as_tertiary) else 0.01 * policy_intensity
+>>>>>>> REPLACE
+</DIFF>
+
+<NAME>
+enhance_university_impact
+</NAME>
+
+<DESCRIPTION>
+Improve the attractiveness of selected cities by increasing the impact of universities on their utility. This change will help boost local human capital and amenities, making these cities more appealing destinations for firms and individuals.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            amenity = c.universities / 10.0
+=======
+            amenity = c.universities / 8.0
+>>>>>>> REPLACE
+</DIFF>
+
+<NAME>
+adjust_remote_work_incentives
+</NAME>
+
+<DESCRIPTION>
+Increase the emphasis on remote work for selected cities to attract Tokyo workers who can earn Tokyo wages while living in less expensive cities. This will decouple income from location, allowing selected cities to grow more rapidly.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        remote_cost = 0.003 * policy_intensity
+=======
+        remote_cost = 0.005 * policy_intensity if (c.is_selected_as_secondary or c.is_selected_as_tertiary) else 0.003 * policy_intensity
+>>>>>>> REPLACE
+</DIFF>

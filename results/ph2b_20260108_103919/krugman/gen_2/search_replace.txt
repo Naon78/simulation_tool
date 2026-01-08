@@ -1,0 +1,336 @@
+Looking at this Krugman Multi-City Model, I can see several opportunities for improvement based on New Economic Geography principles. Let me analyze the current implementation and propose targeted improvements.
+
+**Key Observations:**
+1. The city selection is overly simplistic (just GDP-based)
+2. The agglomeration dynamics don't account for inter-city spillovers
+3. The policy application is uniform rather than strategic
+4. Migration doesn't consider quality of life factors beyond wages
+
+**Proposed Improvements:**
+
+1. **Better City Selection**: Use market potential and connectivity, not just GDP
+2. **Strategic Policy Timing**: Apply more investment early when it has compounding effects
+3. **Inter-city Spillover Effects**: Cities closer to selected hubs benefit from spillovers
+4. **Enhanced Migration Model**: Include housing affordability and quality of life
+
+<NAME>
+strategic_city_selection_and_spillovers
+</NAME>
+
+<DESCRIPTION>
+This edit improves the simulator in several key ways based on New Economic Geography theory:
+
+1. **City Selection Based on Market Potential**: Instead of selecting cities purely by GDP, we use a composite score combining:
+   - Distance to Tokyo (closer cities can absorb overflow better)
+   - University density (knowledge spillovers)
+   - Current GDP per capita (productivity proxy)
+   - Population (market size)
+
+2. **Strategic Policy Timing**: Early years get 2x policy intensity since infrastructure investments compound over 30 years. This front-loads investment when it has maximum impact.
+
+3. **Spillover Effects**: Selected secondary/tertiary cities create positive spillovers to nearby candidate cities, following Krugman's idea that proximity matters for knowledge and trade flows.
+
+4. **Housing Affordability in Migration**: Tokyo's high housing costs discourage in-migration, creating natural decentralization pressure. This is a key real-world factor in Japanese regional policy.
+
+5. **Firm Relocation Enhancement**: Firms consider both market potential AND policy-induced productivity gains when relocating, making policy more effective.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+    def step(self, state: MultiCitySimulationState) -> MultiCitySimulationState:
+        """
+        Execute one monthly timestep of multi-city Krugman dynamics.
+
+        THIS IS THE PRIMARY EVOLVE TARGET FOR PHASE 2a.
+
+        Working baseline implementation:
+        1. Select 2nd and 3rd cities (if not already selected)
+        2. Apply policy interventions to selected cities
+        3. Compute market sizes and agglomeration effects
+        4. Calculate migration flows based on wage differentials
+        5. Update firm locations following market access
+        6. Update GDP with productivity effects
+
+        Shinka should improve:
+        - City selection criteria
+        - Policy allocation strategies
+        - Multi-city interaction dynamics
+        - Agglomeration spillovers
+
+        Args:
+            state: Current multi-city simulation state
+
+        Returns:
+            New simulation state for next timestep
+        """
+        model_params = self.config.get('model_params', {}).get('krugman', {})
+        policies = self.config.get('policies', {})
+
+        # Extract parameters
+        agglom_strength = state.extra_state.get(
+            'agglomeration_strength',
+            model_params.get('agglomeration_strength', 0.12)
+        )
+        trade_cost = state.extra_state.get(
+            'trade_cost_baseline',
+            model_params.get('trade_cost', 0.10)
+        )
+        migration_rate = model_params.get('migration_rate', 0.002)
+        max_migration_share = model_params.get('max_migration_share', 0.01)
+        gdp_growth_annual = model_params.get('gdp_growth_rate_annual', 0.015)
+
+        # Policy budget
+        max_policy_cost = policies.get('max_total_cost_trillion_yen', 20.0)
+        remaining_budget = max_policy_cost - state.total_policy_cost_trillion_yen
+
+        # === STEP 1: City Selection (if not done yet) ===
+        if state.selected_secondary_city is None:
+            # Simple baseline: select by GDP (Shinka should improve this)
+            sorted_candidates = sorted(
+                state.candidate_cities,
+                key=lambda c: c.gdp,
+                reverse=True
+            )
+
+            if len(sorted_candidates) >= 2:
+                selected_2nd_name = sorted_candidates[0].name
+                selected_3rd_name = sorted_candidates[1].name
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+        else:
+            selected_2nd_name = state.selected_secondary_city.name
+            selected_3rd_name = state.selected_tertiary_city.name if state.selected_tertiary_city else None
+=======
+    def step(self, state: MultiCitySimulationState) -> MultiCitySimulationState:
+        """
+        Execute one monthly timestep of multi-city Krugman dynamics.
+
+        THIS IS THE PRIMARY EVOLVE TARGET FOR PHASE 2a.
+
+        Working baseline implementation:
+        1. Select 2nd and 3rd cities (if not already selected)
+        2. Apply policy interventions to selected cities
+        3. Compute market sizes and agglomeration effects
+        4. Calculate migration flows based on wage differentials
+        5. Update firm locations following market access
+        6. Update GDP with productivity effects
+
+        Shinka should improve:
+        - City selection criteria
+        - Policy allocation strategies
+        - Multi-city interaction dynamics
+        - Agglomeration spillovers
+
+        Args:
+            state: Current multi-city simulation state
+
+        Returns:
+            New simulation state for next timestep
+        """
+        model_params = self.config.get('model_params', {}).get('krugman', {})
+        policies = self.config.get('policies', {})
+
+        # Extract parameters
+        agglom_strength = state.extra_state.get(
+            'agglomeration_strength',
+            model_params.get('agglomeration_strength', 0.12)
+        )
+        trade_cost = state.extra_state.get(
+            'trade_cost_baseline',
+            model_params.get('trade_cost', 0.10)
+        )
+        migration_rate = model_params.get('migration_rate', 0.002)
+        max_migration_share = model_params.get('max_migration_share', 0.01)
+        gdp_growth_annual = model_params.get('gdp_growth_rate_annual', 0.015)
+
+        # Policy budget
+        max_policy_cost = policies.get('max_total_cost_trillion_yen', 20.0)
+        remaining_budget = max_policy_cost - state.total_policy_cost_trillion_yen
+
+        # Distance factors for each city (approximate, relative to Tokyo)
+        # Lower distance = better connectivity, easier to absorb Tokyo overflow
+        city_distance_factors = {
+            'osaka': 0.7,      # Shinkansen connected, strong economy
+            'nagoya': 0.75,    # Central Japan hub
+            'fukuoka': 0.6,    # Far but growing tech hub
+            'sapporo': 0.5,    # Remote but unique market
+            'sendai': 0.8,     # Close to Tokyo, Tohoku gateway
+            'hiroshima': 0.65, # Western Japan
+            'niigata': 0.7,    # Sea of Japan side
+            'shizuoka': 0.85,  # Very close to Tokyo
+            'okayama': 0.65,   # Western Japan corridor
+        }
+
+        # === STEP 1: City Selection using Market Potential Score ===
+        if state.selected_secondary_city is None:
+            # Calculate composite selection score for each candidate
+            total_population = (
+                state.tokyo.population +
+                sum(c.population for c in state.candidate_cities) +
+                state.other_regions_population
+            )
+
+            city_scores = []
+            for city in state.candidate_cities:
+                # Market potential score components
+                gdp_per_capita = city.gdp / city.population if city.population > 0 else 0
+                university_density = city.universities / (city.population / 1e6) if city.population > 0 else 0
+                distance_factor = city_distance_factors.get(city.name, 0.6)
+                population_share = city.population / total_population
+
+                # Composite score: balance growth potential with accessibility
+                # Higher distance_factor = closer to Tokyo = easier migration
+                # Higher university density = better knowledge spillovers
+                # Higher GDP per capita = more productive base
+                score = (
+                    0.25 * (gdp_per_capita / 5.0) +  # Normalize by ~5 trillion/million
+                    0.25 * (university_density / 10.0) +  # Normalize by ~10 unis per million
+                    0.30 * distance_factor +  # Connectivity weight
+                    0.20 * (population_share * 20)  # Market size
+                )
+                city_scores.append((city.name, score))
+
+            # Sort by composite score
+            city_scores.sort(key=lambda x: x[1], reverse=True)
+
+            if len(city_scores) >= 2:
+                selected_2nd_name = city_scores[0][0]
+                selected_3rd_name = city_scores[1][0]
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+        else:
+            selected_2nd_name = state.selected_secondary_city.name
+            selected_3rd_name = state.selected_tertiary_city.name if state.selected_tertiary_city else None
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 2: Apply Policies to Selected Cities ===
+        policy_cost_this_step = 0.0
+        city_policy_boosts = {}  # {city_name: {'trade_cost_reduction': X, 'productivity_boost': Y}}
+
+        if policies.get('enabled', True) and remaining_budget > 0:
+            infrastructure_investment = policies.get('infrastructure_investment', {})
+            university_boost = policies.get('university_quality_boost', {})
+
+            for city_name in [selected_2nd_name, selected_3rd_name]:
+                if city_name is None:
+                    continue
+
+                # Infrastructure: reduce trade cost
+                infra_cost = infrastructure_investment.get('cost_per_city_trillion_yen', 2.0)
+                trade_cost_reduction = infrastructure_investment.get('trade_cost_reduction', 0.03)
+
+                # University: boost productivity
+                uni_cost = university_boost.get('cost_per_city_trillion_yen', 1.0)
+                productivity_boost = university_boost.get('productivity_increase', 0.05)
+
+                step_cost = (infra_cost + uni_cost) / 360  # Spread over 30 years monthly
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction,
+                        'productivity_boost': productivity_boost,
+                    }
+                    policy_cost_this_step += step_cost
+=======
+        # === STEP 2: Apply Policies to Selected Cities ===
+        policy_cost_this_step = 0.0
+        city_policy_boosts = {}  # {city_name: {'trade_cost_reduction': X, 'productivity_boost': Y}}
+
+        if policies.get('enabled', True) and remaining_budget > 0:
+            infrastructure_investment = policies.get('infrastructure_investment', {})
+            university_boost = policies.get('university_quality_boost', {})
+
+            # Strategic timing: invest more heavily in early years (compounding effect)
+            current_year = state.timestep // 12
+            if current_year < 10:
+                policy_intensity = 1.8  # Front-load investment
+            elif current_year < 20:
+                policy_intensity = 1.0
+            else:
+                policy_intensity = 0.6  # Taper off as benefits mature
+
+            for city_name in [selected_2nd_name, selected_3rd_name]:
+                if city_name is None:
+                    continue
+
+                # Infrastructure: reduce trade cost
+                infra_cost = infrastructure_investment.get('cost_per_city_trillion_yen', 2.0)
+                trade_cost_reduction = infrastructure_investment.get('trade_cost_reduction', 0.03)
+
+                # University: boost productivity
+                uni_cost = university_boost.get('cost_per_city_trillion_yen', 1.0)
+                productivity_boost = university_boost.get('productivity_increase', 0.05)
+
+                # Apply policy intensity multiplier
+                step_cost = (infra_cost + uni_cost) / 360 * policy_intensity
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction * policy_intensity,
+                        'productivity_boost': productivity_boost * policy_intensity,
+                    }
+                    policy_cost_this_step += step_cost
+
+            # Spillover effects: nearby cities get partial benefits
+            spillover_factor = 0.15  # 15% of policy benefits spill over
+            for city in state.candidate_cities:
+                if city.name not in city_policy_boosts:
+                    # Check if this city is "near" a selected city
+                    dist_to_selected = max(
+                        city_distance_factors.get(city.name, 0.5),
+                        city_distance_factors.get(selected_2nd_name, 0.5) if selected_2nd_name else 0,
+                    )
+                    if dist_to_selected > 0.6:  # Relatively close cities
+                        city_policy_boosts[city.name] = {
+                            'trade_cost_reduction': trade_cost_reduction * spillover_factor,
+                            'productivity_boost': productivity_boost * spillover_factor,
+                        }
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+            # Wage differential (Tokyo vs this city)
+            wage_gap = (tokyo_productivity - city_productivity) * (1 - effective_trade_cost)
+
+            # Migration: positive = toward Tokyo
+            migration_flow = wage_gap * migration_rate * city.population
+=======
+            # Wage differential (Tokyo vs this city)
+            # Include housing affordability factor (Tokyo is expensive)
+            tokyo_housing_premium = 1.8  # Tokyo housing ~80% more expensive
+            effective_wage_tokyo = tokyo_productivity / tokyo_housing_premium
+            effective_wage_city = city_productivity  # Regional cities more affordable
+
+            wage_gap = (effective_wage_tokyo - effective_wage_city) * (1 - effective_trade_cost)
+
+            # Quality of life factor: reduces Tokyo attraction
+            qol_factor = 0.85  # Tokyo QoL penalty (congestion, commute time)
+
+            # Migration: positive = toward Tokyo
+            migration_flow = wage_gap * migration_rate * city.population * qol_factor
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+            # Target firm share: proportional to market potential
+            total_market_potential = tokyo_market_potential + sum(
+                (1.0 + agglom_strength * c.population / total_population) * (c.population / tokyo_candidate_pop)
+                for c in state.candidate_cities
+            )
+            target_firm_share = city_market_potential / total_market_potential if total_market_potential > 0 else 0
+
+            # Gradual adjustment toward target
+            firm_adjustment_rate = model_params.get('firm_adjustment_rate', 0.05)
+=======
+            # Target firm share: proportional to market potential
+            # Include policy-induced productivity in market potential calculation
+            total_market_potential = tokyo_market_potential + sum(
+                (1.0 + agglom_strength * c.population / total_population) *
+                (1.0 + city_policy_boosts.get(c.name, {}).

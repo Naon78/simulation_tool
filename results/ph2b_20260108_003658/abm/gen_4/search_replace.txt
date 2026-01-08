@@ -1,0 +1,26 @@
+<NAME>
+dynamic_policy_adjustment
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic policy cost adjustment that evolves over time based on the timestep. This allows for more nuanced control of policy intensity, helping balance short-term and long-term objectives more effectively. The adjustment will become more aggressive as the simulation progresses, allowing higher investments in policies over time.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0)
+        infra_cost = 0.01 * policy_intensity
+        uni_cost = 0.005 * policy_intensity
+        remote_cost = 0.003 * policy_intensity
+        tax_cost = 0.002 * policy_intensity
+=======
+        # Dynamic policy intensity adjustment
+        policy_phase = state.timestep // 120
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0) * (1 + 0.1 * policy_phase)
+        infra_cost = 0.01 * policy_intensity
+        uni_cost = 0.005 * policy_intensity
+        remote_cost = 0.003 * policy_intensity
+        tax_cost = 0.002 * policy_intensity
+>>>>>>> REPLACE
+
+</DIFF>

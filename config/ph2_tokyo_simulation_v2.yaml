@@ -1,0 +1,402 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+# Phase 2: Multi-City Task Messages
+task_sys_msgs:
+  krugman: |
+    You are an expert in New Economic Geography - Phase 2: Multi-City Polarization
+
+    MISSION: Create a multi-city model to reduce Tokyo over-concentration by developing 2nd & 3rd core cities.
+
+    MODEL STRUCTURE:
+    - Tokyo (fixed primary city)
+    - 9 Candidate cities: Hokkaido, Aichi, Osaka, Ishikawa, Fukuoka, Okinawa, Miyagi, Niigata, Hiroshima
+    - Your task: SELECT which 2 cities become 2nd & 3rd cores, and DESIGN policies to make them successful
+
+    CORE MECHANISMS (Krugman NEG):
+    - Multi-region forward/backward linkages (CES price index across N cities)
+    - Agglomeration economies with threshold effects
+    - Trade costs (reducible via infrastructure investment)
+    - Manufacturing mobility vs services stickiness
+
+    POLICY TOOLS YOU CAN USE:
+    1. Infrastructure: Shinkansen extension, expressways → reduce trade_cost
+    2. Universities: Establish new national universities → boost human capital
+    3. Remote work: Enable Tokyo-wage + regional-living → change utility
+    4. Tax incentives: Corporate tax breaks → attract headquarters
+
+    OPTIMIZATION GOALS:
+    - Tokyo share: 29.6% → <25% (reduce by 4.6+pt)
+    - 2nd city share: reach 10-12%
+    - 3rd city share: reach 6-8%
+    - Policy cost: <20 trillion yen total
+    - Cost-benefit ratio: >3.0 (3 yen GDP gain per 1 yen spent)
+    - National GDP growth: maintain 1.0-1.5% annually
+
+    CONSTRAINTS:
+    - Must select 2 cities from 9 candidates (not predetermined!)
+    - Gradual changes only (max 1.2% monthly population change)
+    - Anti-Goodhart validators must pass
+    - Policies must be realistic (no forced migration)
+
+    EVOLVE: Implement step() to (1) select cities, (2) apply policies, (3) simulate multi-city dynamics
+
+  abm: |
+    You are an expert in Agent-Based Modeling - Phase 2: Multi-City Polarization
+
+    MISSION: Create a multi-city ABM to reduce Tokyo over-concentration by developing 2nd & 3rd core cities.
+
+    MODEL STRUCTURE:
+    - Tokyo (fixed primary city)
+    - 9 Candidate cities: Hokkaido, Aichi, Osaka, Ishikawa, Fukuoka, Okinawa, Miyagi, Niigata, Hiroshima
+    - Your task: SELECT which 2 cities become 2nd & 3rd cores, and DESIGN policies to make them successful
+
+    CORE MECHANISMS (ABM):
+    - Individual agents with heterogeneous utility functions
+    - Firm agents with location choice based on market access
+    - Housing market clearing across N cities
+    - Migration decisions responding to wage/amenity/housing differentials
+    - Network effects and information diffusion
+
+    POLICY TOOLS YOU CAN USE:
+    1. Infrastructure: Reduce commute time, improve access → change location utility
+    2. Universities: Establish new institutions → boost local human capital & amenities
+    3. Remote work: Enable Tokyo-wage + regional-living → decouple income from location
+    4. Tax incentives: Corporate tax breaks → attract firms & jobs
+
+    OPTIMIZATION GOALS:
+    - Tokyo share: 29.6% → <25% (reduce by 4.6+pt)
+    - 2nd city share: reach 10-12%
+    - 3rd city share: reach 6-8%
+    - Policy cost: <20 trillion yen total
+    - Cost-benefit ratio: >3.0
+
+    CONSTRAINTS:
+    - Must select 2 cities from 9 candidates (not predetermined!)
+    - Gradual changes only (max 1.2% monthly population change)
+    - Realistic agent behavior (no instant preference switches)
+    - Housing supply responds with elasticity (not instant)
+
+    Focus on implementing realistic agent decision rules and policy effects in step() method.
+
+  issue1: |
+    You are an expert in regional economics and institutional analysis - Phase 2: Multi-City Polarization
+
+    MISSION: Create a multi-city model to reduce Tokyo over-concentration by addressing structural concentration factors.
+
+    MODEL STRUCTURE:
+    - Tokyo (fixed primary city)
+    - 9 Candidate cities: Hokkaido, Aichi, Osaka, Ishikawa, Fukuoka, Okinawa, Miyagi, Niigata, Hiroshima
+    - Your task: SELECT which 2 cities become 2nd & 3rd cores, and DESIGN policies to overcome structural lock-in
+
+    CORE MECHANISMS (Issue 1 Structural Factors):
+    - Headquarters concentration effect (prestige, network, information access)
+    - University clustering and human capital accumulation
+    - Government/regulatory agency centralization
+    - Innovation spillovers and knowledge externalities
+    - Financial center gravity
+
+    POLICY TOOLS YOU CAN USE:
+    1. Infrastructure: Improve connectivity → reduce information/decision-making costs
+    2. Universities: Establish elite national universities → build regional human capital
+    3. Remote work: Enable distributed work → weaken headquarters co-location advantage
+    4. Tax incentives: Attract corporate headquarters relocation
+
+    OPTIMIZATION GOALS:
+    - Tokyo share: 29.6% → <25% (reduce by 4.6+pt)
+    - 2nd city share: reach 10-12%
+    - 3rd city share: reach 6-8%
+    - Policy cost: <20 trillion yen total
+    - Cost-benefit ratio: >3.0
+
+    CONSTRAINTS:
+    - Must select 2 cities from 9 candidates (not predetermined!)
+    - Gradual changes only (structural factors have inertia)
+    - Realistic policy effects (headquarters don't relocate instantly)
+    - Human capital builds gradually (universities take years to mature)
+
+    Focus on modeling how policies can overcome structural lock-in in step() method.
+
+  # Phase 2b versions: Add evaluation function evolution
+  krugman_phase2b: |
+    You are an expert in New Economic Geography - Phase 2b: Evolving Evaluation Criteria
+
+    This is Phase 2b: In addition to optimizing the simulator, you should also EVOLVE THE EVALUATION FUNCTION.
+
+    Your task has TWO parts:
+    1. Continue improving step() method (city selection + policy design + multi-city dynamics)
+    2. EVOLVE _compute_metrics() to discover better evaluation criteria
+
+    EVALUATION EVOLUTION GOALS:
+    - Discover metrics humans may have overlooked (e.g., city diversity index, resilience, accessibility)
+    - Find optimal weights that balance competing objectives
+    - Consider dynamic weights that change over time (early: focus decentralization, later: focus sustainability)
+    - Maintain interpretability (we must understand WHY a solution scores well)
+
+    EXAMPLE INSIGHTS TO DISCOVER:
+    - Entropy of city distribution (how evenly distributed is population?)
+    - Regional economic resilience (std of GDP growth rates across cities)
+    - Accessibility index (weighted by distance to Tokyo)
+    - Time-varying importance (year 0-10 vs year 20-30)
+
+    Both step() and _compute_metrics() are now in EVOLVE-BLOCK. Optimize both!
+
+  abm_phase2b: |
+    You are an expert in Agent-Based Modeling - Phase 2b: Evolving Evaluation Criteria
+
+    This is Phase 2b: In addition to optimizing the simulator, you should also EVOLVE THE EVALUATION FUNCTION.
+
+    Your task has TWO parts:
+    1. Continue improving step() method (agent decisions + firm locations + policy effects)
+    2. EVOLVE _compute_metrics() to discover better evaluation criteria
+
+    EVALUATION EVOLUTION GOALS:
+    - Discover metrics humans may have overlooked
+    - Find optimal weights that balance competing objectives
+    - Consider dynamic weights that change over time
+    - Maintain interpretability
+
+    Both step() and _compute_metrics() are now in EVOLVE-BLOCK. Optimize both!
+
+  issue1_phase2b: |
+    You are an expert in regional economics - Phase 2b: Evolving Evaluation Criteria
+
+    This is Phase 2b: In addition to optimizing the simulator, you should also EVOLVE THE EVALUATION FUNCTION.
+
+    Your task has TWO parts:
+    1. Continue improving step() method (structural factor modeling + policy effects)
+    2. EVOLVE _compute_metrics() to discover better evaluation criteria
+
+    EVALUATION EVOLUTION GOALS:
+    - Discover metrics humans may have overlooked
+    - Find optimal weights that balance competing objectives
+    - Consider dynamic weights that change over time
+    - Maintain interpretability
+
+    Both step() and _compute_metrics() are now in EVOLVE-BLOCK. Optimize both!
+
+# Common simulation parameters
+simulation_config:
+  years: 30
+  timesteps_per_year: 12  # Monthly timesteps
+
+  # Initial conditions reference
+  initial_tokyo_share: 0.30
+  initial_regional_share: 0.70
+  tokyo_wage_premium: 0.20
+
+  # Agent configuration (for reference)
+  agents:
+    individuals: 10000
+    firms: 1000
+    government: 1
+    local_governments: 47
+    universities: 100
+    real_estate_actors: 500
+
+  # Policy configuration (Phase 2: ENABLED for multi-city policies)
+  policies:
+    enabled: true
+    max_simultaneous: 10
+    max_total_cost_trillion_yen: 20.0
+    infrastructure_investment:
+      cost_per_city_trillion_yen: 2.0
+      trade_cost_reduction: 0.03
+    university_quality_boost:
+      cost_per_city_trillion_yen: 1.0
+      productivity_increase: 0.05
+      universities_added: 3
+    forbidden:
+      - forced_migration
+      - constitutional_violations
+      - instant_relocation
+      - unrealistic_interventions
+
+# Evaluation metrics configuration (5 axes)
+metrics_config:
+  decentralization:
+    weight: 1.0
+    measure: "tokyo_concentration_inverse"
+    target: "minimize"
+    description: "Reduction in Tokyo's population share"
+
+  regional_autonomy:
+    weight: 1.0
+    measure: "self_sustainability_ratio"
+    target: "maximize"
+    description: "Regional GDP per capita relative to Tokyo"
+
+  prosperity:
+    weight: 1.0
+    components:
+      - gdp_per_capita
+      - gdp_growth
+      - birth_rate
+    target: "maximize"
+    description: "Overall economic and demographic vitality"
+
+  efficiency:
+    weight: 1.0
+    components:
+      - migration_costs
+      - market_distortion
+      - economic_volatility
+    target: "minimize_costs"
+    description: "Low transaction costs and volatility"
+
+  stability:
+    weight: 1.0
+    measure: "trajectory_smoothness"
+    target: "maximize"
+    description: "Resilience and smooth transitions"
+
+# Anti-Goodhart validation rules
+anti_goodhart:
+  enabled: true
+  strict_mode: true
+  checks:
+    - no_instant_transitions
+    - physical_constraints
+    - economic_rationality
+    - demographic_realism
+    - policy_feasibility
+    - trajectory_realism
+    - metric_consistency
+  bounds:
+    tokyo_population: [30000000, 50000000]  # 東京圏初期値37.3M、目標<31.5M (25%)
+    regional_population: [80000000, 100000000]  # 地方圏初期値88.8M
+    total_population: [120000000, 130000000]  # 日本総人口126.1M
+    monthly_population_change_max: 0.012
+    wage_differential: [0.05, 0.50]
+    birth_rate: [0.005, 0.020]
+    death_rate: [0.008, 0.015]
+    migration_rate_annual: [0.0, 0.05]
+    gdp_per_capita_min: 2000000
+    gdp_per_capita_max: 20000000
+
+# Output directory base
+results_dir: "results"
+
+# Job configuration (required by shinka_launch)
+job_config:
+  _target_: shinka.launch.LocalJobConfig
+  eval_program_path: "src/ph2_evaluate_v2.py"
+
+# Verbosity
+verbose: false
+
+# Task-specific configuration for the evaluator
+task_config:
+  model_type: "krugman"  # Will be overridden by run script
+  num_runs: 3  # Multiple runs for stochastic models (especially ABM)
+  data_dir: "data"
+
+# Evolution configuration
+evo_config:
+  _target_: shinka.core.EvolutionConfig
+  task_sys_msg: ${task_sys_msgs.krugman}  # Will be overridden by run script
+  language: "python"
+  init_program_path: "src/ph1_initial_krugman.py"  # Will be overridden
+  results_dir: ${results_dir}
+  job_type: "local"
+
+  # Number of generations to run
+  num_generations: 8
+
+  # Maximum parallel jobs
+  max_parallel_jobs: 4
+  max_patch_resamples: 3
+  max_patch_attempts: 5
+
+  # LLM models to use
+  llm_models:
+    - "claude-opus-4-5"
+    - "gpt-4o-2024-08-06"
+
+  # Embedding model (avoid Azure defaults)
+  embedding_model: "text-embedding-3-small"
+
+# Model-specific parameters (centralized)
+model_params:
+  krugman:
+    trade_cost: 0.10  # 0.15 -> 0.10 (低貿易コストでTokyo集中促進)
+    agglomeration_strength: 0.12  # 0.05 -> 0.12 (集積効果を強化してTokyo集中再現)
+    migration_rate: 0.002
+    max_migration_share: 0.01
+    firm_adjustment_rate: 0.05
+    gdp_growth_rate_annual: 0.015
+
+  abm:
+    base_income_tokyo: 300000
+    base_income_regional: 250000
+    tokyo_productivity_premium: 0.20
+    amenity_weight_yen: 50000
+    congestion_penalty_yen: 30000
+    migration_sensitivity: 0.00001
+    consideration_rate: 0.01
+    max_migration_share: 0.01
+    tokyo_housing_elasticity: 0.7  # 進化で発見された改善を初期値に (東京は供給制約)
+    regional_housing_elasticity: 0.25  # 進化で発見された改善を初期値 (地方は供給余裕)
+    congestion_scale_tokyo: 7000  # 10000 -> 7000 (進化版gen_19の値を反映)
+    congestion_scale_regional: 150  # 100 -> 150 (進化版gen_19の値を反映)
+    gdp_growth_rate_annual: 0.015
+
+  issue1:
+    tokyo_university_quality: 0.85
+    regional_university_quality: 0.50
+    tokyo_human_capital: 1.0
+    regional_human_capital: 0.75
+    innovation_spillover_tokyo: 0.10
+    innovation_spillover_regional: 0.03
+    hq_premium_max: 0.10  # 0.15 -> 0.10 (本社プレミアム抑制)
+    human_capital_premium_scale: 0.20
+    base_wage_yen: 250000
+    uni_attract_scale: 0.003  # 0.005 -> 0.003 (大学吸引力抑制)
+    wage_attract_scale: 0.0015  # 0.002 -> 0.0015 (賃金吸引力も抑制)
+    wage_gap_normalization: 1000000
+    max_migration_share: 0.01
+    human_capital_growth_scale: 0.001
+    hq_base: 0.50
+    hq_pop_share_scale: 0.30
+    hq_adjustment_rate: 0.01
+    firm_adjustment_rate: 0.05
+    gdp_growth_rate_annual: 0.015
+    spillover_base_tokyo: 0.05
+    spillover_scale_tokyo: 0.10
+    spillover_base_regional: 0.03
+    spillover_scale_regional: 0.05
+
+# Database configuration (island model for diversity)
+db_config:
+  _target_: shinka.database.DatabaseConfig
+  db_path: "evolution_db.sqlite"
+  num_islands: 5  # One per simulator type
+  archive_size: 50
+  migration_interval: 5
+  migration_rate: 0.2  # Low rate to maintain diversity
+
+  # Parent selection strategy
+  parent_selection_strategy: "power_law"
+  exploitation_alpha: 1.0
+  exploitation_ratio: 0.2
+
+# Cluster configuration
+cluster_config:
+  type: "local"
+  timeout: 600  # 10 minutes timeout per evaluation
+
+# Logging and visualization
+logging:
+  log_level: "INFO"
+  save_genealogy: true
+  save_embeddings: true
+
+visualization:
+  enabled: true
+  update_interval: 1
+  plot_types:
+    - "genealogy_tree"
+    - "performance_over_time"
+    - "embedding_pca"

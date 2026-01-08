@@ -1,0 +1,36 @@
+<NAME>
+enhanced_policy_allocation
+</NAME>
+
+<DESCRIPTION>
+Enhance policy allocation strategies by dynamically adjusting policy investments based on city-specific needs and potential. This includes varying the infrastructure investment and university boost based on the current population and economic potential of the selected cities.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                uni_cost = university_boost.get('cost_per_city_trillion_yen', 1.0)
+                productivity_boost = university_boost.get('productivity_increase', 0.05)
+
+                step_cost = (infra_cost + uni_cost) / 360  # Spread over 30 years monthly
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction,
+                        'productivity_boost': productivity_boost,
+                    }
+                    policy_cost_this_step += step_cost
+=======
+                # Adjust university cost based on city's strategic importance
+                uni_cost = university_boost.get('cost_per_city_trillion_yen', 1.0) * (1 + 0.5 * (city.gdp / 1e12))
+                productivity_boost = university_boost.get('productivity_increase', 0.05)
+
+                step_cost = (infra_cost + uni_cost) / 360  # Spread over 30 years monthly
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction,
+                        'productivity_boost': productivity_boost,
+                    }
+                    policy_cost_this_step += step_cost
+>>>>>>> REPLACE
+</DIFF>

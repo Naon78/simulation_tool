@@ -1,0 +1,529 @@
+{
+    "combined_score": 43.1732092895557,
+    "std_score": 0.0,
+    "num_runs": 3,
+    "all_runs": [
+        {
+            "combined_score": 43.1732092895557,
+            "tokyo_share_change": 0.021244345559195355,
+            "multi_polarization_index": 0.2539403653275009,
+            "new_core_growth_index": 1.5673209289555694,
+            "new_core_growth_score": 15.673209289555695,
+            "literature_score_scaled": 27.500000000000004,
+            "literature_compliance_score": 16.5,
+            "agglomeration_quality": 10.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 0.0,
+            "bidirectional_mobility": 2.5,
+            "policy_continuity": 3.0,
+            "gdp_growth_rate_annual": 0.015081640682718334,
+            "policy_cost_trillion": 3.2340000000000018,
+            "cost_benefit_ratio": 115.6709519840069,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "osaka",
+            "final_tertiary_city": "aichi",
+            "selected_cities": [
+                {
+                    "name": "aichi",
+                    "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                    "role": "\u7b2c3\u90fd\u5e02",
+                    "population": 6063727.074618634,
+                    "share": 0.04806911891473877
+                },
+                {
+                    "name": "osaka",
+                    "display_name": "\u5927\u962a\u5e9c",
+                    "role": "\u7b2c2\u90fd\u5e02",
+                    "population": 25969834.249984276,
+                    "share": 0.20587124641276214
+                }
+            ],
+            "policy_summary": {
+                "selected_cities": [
+                    {
+                        "name": "aichi",
+                        "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                        "role": "\u7b2c3\u90fd\u5e02",
+                        "population": 6063727.074618634,
+                        "share": 0.04806911891473877
+                    },
+                    {
+                        "name": "osaka",
+                        "display_name": "\u5927\u962a\u5e9c",
+                        "role": "\u7b2c2\u90fd\u5e02",
+                        "population": 25969834.249984276,
+                        "share": 0.20587124641276214
+                    }
+                ],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {
+                    "policy_package": {
+                        "infrastructure_trillion": 0.006,
+                        "university_trillion": 0.003,
+                        "remote_work_trillion": 0.002,
+                        "tax_incentive_trillion": 0.001
+                    },
+                    "selected_cities": [
+                        "osaka",
+                        "aichi"
+                    ],
+                    "selection_rationale": [
+                        {
+                            "name": "osaka",
+                            "score": 55.538000000000004,
+                            "population": 8838000.0,
+                            "gdp": 44700000000000.0,
+                            "universities": 20
+                        },
+                        {
+                            "name": "aichi",
+                            "score": 52.742000000000004,
+                            "population": 7542000.0,
+                            "gdp": 43700000000000.0,
+                            "universities": 15
+                        },
+                        {
+                            "name": "fukuoka",
+                            "score": 28.334999999999997,
+                            "population": 5135000.0,
+                            "gdp": 22000000000000.0,
+                            "universities": 12
+                        },
+                        {
+                            "name": "hokkaido",
+                            "score": 27.125000000000004,
+                            "population": 5225000.0,
+                            "gdp": 21100000000000.0,
+                            "universities": 8
+                        },
+                        {
+                            "name": "hiroshima",
+                            "score": 16.299,
+                            "population": 2799000.0,
+                            "gdp": 12700000000000.0,
+                            "universities": 8
+                        },
+                        {
+                            "name": "miyagi",
+                            "score": 13.701999999999998,
+                            "population": 2302000.0,
+                            "gdp": 10700000000000.0,
+                            "universities": 7
+                        },
+                        {
+                            "name": "niigata",
+                            "score": 12.351,
+                            "population": 2201000.0,
+                            "gdp": 9650000000000.0,
+                            "universities": 5
+                        },
+                        {
+                            "name": "okinawa",
+                            "score": 6.547,
+                            "population": 1467000.0,
+                            "gdp": 4880000000000.0,
+                            "universities": 2
+                        },
+                        {
+                            "name": "ishikawa",
+                            "score": 6.523,
+                            "population": 1133000.0,
+                            "gdp": 5090000000000.0,
+                            "universities": 3
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "combined_score": 43.1732092895557,
+            "tokyo_share_change": 0.021244345559195355,
+            "multi_polarization_index": 0.2539403653275009,
+            "new_core_growth_index": 1.5673209289555694,
+            "new_core_growth_score": 15.673209289555695,
+            "literature_score_scaled": 27.500000000000004,
+            "literature_compliance_score": 16.5,
+            "agglomeration_quality": 10.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 0.0,
+            "bidirectional_mobility": 2.5,
+            "policy_continuity": 3.0,
+            "gdp_growth_rate_annual": 0.015081640682718334,
+            "policy_cost_trillion": 3.2340000000000018,
+            "cost_benefit_ratio": 115.6709519840069,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "osaka",
+            "final_tertiary_city": "aichi",
+            "selected_cities": [
+                {
+                    "name": "aichi",
+                    "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                    "role": "\u7b2c3\u90fd\u5e02",
+                    "population": 6063727.074618634,
+                    "share": 0.04806911891473877
+                },
+                {
+                    "name": "osaka",
+                    "display_name": "\u5927\u962a\u5e9c",
+                    "role": "\u7b2c2\u90fd\u5e02",
+                    "population": 25969834.249984276,
+                    "share": 0.20587124641276214
+                }
+            ],
+            "policy_summary": {
+                "selected_cities": [
+                    {
+                        "name": "aichi",
+                        "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                        "role": "\u7b2c3\u90fd\u5e02",
+                        "population": 6063727.074618634,
+                        "share": 0.04806911891473877
+                    },
+                    {
+                        "name": "osaka",
+                        "display_name": "\u5927\u962a\u5e9c",
+                        "role": "\u7b2c2\u90fd\u5e02",
+                        "population": 25969834.249984276,
+                        "share": 0.20587124641276214
+                    }
+                ],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {
+                    "policy_package": {
+                        "infrastructure_trillion": 0.006,
+                        "university_trillion": 0.003,
+                        "remote_work_trillion": 0.002,
+                        "tax_incentive_trillion": 0.001
+                    },
+                    "selected_cities": [
+                        "osaka",
+                        "aichi"
+                    ],
+                    "selection_rationale": [
+                        {
+                            "name": "osaka",
+                            "score": 55.538000000000004,
+                            "population": 8838000.0,
+                            "gdp": 44700000000000.0,
+                            "universities": 20
+                        },
+                        {
+                            "name": "aichi",
+                            "score": 52.742000000000004,
+                            "population": 7542000.0,
+                            "gdp": 43700000000000.0,
+                            "universities": 15
+                        },
+                        {
+                            "name": "fukuoka",
+                            "score": 28.334999999999997,
+                            "population": 5135000.0,
+                            "gdp": 22000000000000.0,
+                            "universities": 12
+                        },
+                        {
+                            "name": "hokkaido",
+                            "score": 27.125000000000004,
+                            "population": 5225000.0,
+                            "gdp": 21100000000000.0,
+                            "universities": 8
+                        },
+                        {
+                            "name": "hiroshima",
+                            "score": 16.299,
+                            "population": 2799000.0,
+                            "gdp": 12700000000000.0,
+                            "universities": 8
+                        },
+                        {
+                            "name": "miyagi",
+                            "score": 13.701999999999998,
+                            "population": 2302000.0,
+                            "gdp": 10700000000000.0,
+                            "universities": 7
+                        },
+                        {
+                            "name": "niigata",
+                            "score": 12.351,
+                            "population": 2201000.0,
+                            "gdp": 9650000000000.0,
+                            "universities": 5
+                        },
+                        {
+                            "name": "okinawa",
+                            "score": 6.547,
+                            "population": 1467000.0,
+                            "gdp": 4880000000000.0,
+                            "universities": 2
+                        },
+                        {
+                            "name": "ishikawa",
+                            "score": 6.523,
+                            "population": 1133000.0,
+                            "gdp": 5090000000000.0,
+                            "universities": 3
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "combined_score": 43.1732092895557,
+            "tokyo_share_change": 0.021244345559195355,
+            "multi_polarization_index": 0.2539403653275009,
+            "new_core_growth_index": 1.5673209289555694,
+            "new_core_growth_score": 15.673209289555695,
+            "literature_score_scaled": 27.500000000000004,
+            "literature_compliance_score": 16.5,
+            "agglomeration_quality": 10.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 0.0,
+            "bidirectional_mobility": 2.5,
+            "policy_continuity": 3.0,
+            "gdp_growth_rate_annual": 0.015081640682718334,
+            "policy_cost_trillion": 3.2340000000000018,
+            "cost_benefit_ratio": 115.6709519840069,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "osaka",
+            "final_tertiary_city": "aichi",
+            "selected_cities": [
+                {
+                    "name": "aichi",
+                    "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                    "role": "\u7b2c3\u90fd\u5e02",
+                    "population": 6063727.074618634,
+                    "share": 0.04806911891473877
+                },
+                {
+                    "name": "osaka",
+                    "display_name": "\u5927\u962a\u5e9c",
+                    "role": "\u7b2c2\u90fd\u5e02",
+                    "population": 25969834.249984276,
+                    "share": 0.20587124641276214
+                }
+            ],
+            "policy_summary": {
+                "selected_cities": [
+                    {
+                        "name": "aichi",
+                        "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                        "role": "\u7b2c3\u90fd\u5e02",
+                        "population": 6063727.074618634,
+                        "share": 0.04806911891473877
+                    },
+                    {
+                        "name": "osaka",
+                        "display_name": "\u5927\u962a\u5e9c",
+                        "role": "\u7b2c2\u90fd\u5e02",
+                        "population": 25969834.249984276,
+                        "share": 0.20587124641276214
+                    }
+                ],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {
+                    "policy_package": {
+                        "infrastructure_trillion": 0.006,
+                        "university_trillion": 0.003,
+                        "remote_work_trillion": 0.002,
+                        "tax_incentive_trillion": 0.001
+                    },
+                    "selected_cities": [
+                        "osaka",
+                        "aichi"
+                    ],
+                    "selection_rationale": [
+                        {
+                            "name": "osaka",
+                            "score": 55.538000000000004,
+                            "population": 8838000.0,
+                            "gdp": 44700000000000.0,
+                            "universities": 20
+                        },
+                        {
+                            "name": "aichi",
+                            "score": 52.742000000000004,
+                            "population": 7542000.0,
+                            "gdp": 43700000000000.0,
+                            "universities": 15
+                        },
+                        {
+                            "name": "fukuoka",
+                            "score": 28.334999999999997,
+                            "population": 5135000.0,
+                            "gdp": 22000000000000.0,
+                            "universities": 12
+                        },
+                        {
+                            "name": "hokkaido",
+                            "score": 27.125000000000004,
+                            "population": 5225000.0,
+                            "gdp": 21100000000000.0,
+                            "universities": 8
+                        },
+                        {
+                            "name": "hiroshima",
+                            "score": 16.299,
+                            "population": 2799000.0,
+                            "gdp": 12700000000000.0,
+                            "universities": 8
+                        },
+                        {
+                            "name": "miyagi",
+                            "score": 13.701999999999998,
+                            "population": 2302000.0,
+                            "gdp": 10700000000000.0,
+                            "universities": 7
+                        },
+                        {
+                            "name": "niigata",
+                            "score": 12.351,
+                            "population": 2201000.0,
+                            "gdp": 9650000000000.0,
+                            "universities": 5
+                        },
+                        {
+                            "name": "okinawa",
+                            "score": 6.547,
+                            "population": 1467000.0,
+                            "gdp": 4880000000000.0,
+                            "universities": 2
+                        },
+                        {
+                            "name": "ishikawa",
+                            "score": 6.523,
+                            "population": 1133000.0,
+                            "gdp": 5090000000000.0,
+                            "universities": 3
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "policy_summary_example": {
+        "selected_cities": [
+            {
+                "name": "aichi",
+                "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+                "role": "\u7b2c3\u90fd\u5e02",
+                "population": 6063727.074618634,
+                "share": 0.04806911891473877
+            },
+            {
+                "name": "osaka",
+                "display_name": "\u5927\u962a\u5e9c",
+                "role": "\u7b2c2\u90fd\u5e02",
+                "population": 25969834.249984276,
+                "share": 0.20587124641276214
+            }
+        ],
+        "infrastructure_investment": {},
+        "university_policy": {},
+        "remote_work_policy": {},
+        "tax_incentives": {},
+        "policy_outputs": {
+            "policy_package": {
+                "infrastructure_trillion": 0.006,
+                "university_trillion": 0.003,
+                "remote_work_trillion": 0.002,
+                "tax_incentive_trillion": 0.001
+            },
+            "selected_cities": [
+                "osaka",
+                "aichi"
+            ],
+            "selection_rationale": [
+                {
+                    "name": "osaka",
+                    "score": 55.538000000000004,
+                    "population": 8838000.0,
+                    "gdp": 44700000000000.0,
+                    "universities": 20
+                },
+                {
+                    "name": "aichi",
+                    "score": 52.742000000000004,
+                    "population": 7542000.0,
+                    "gdp": 43700000000000.0,
+                    "universities": 15
+                },
+                {
+                    "name": "fukuoka",
+                    "score": 28.334999999999997,
+                    "population": 5135000.0,
+                    "gdp": 22000000000000.0,
+                    "universities": 12
+                },
+                {
+                    "name": "hokkaido",
+                    "score": 27.125000000000004,
+                    "population": 5225000.0,
+                    "gdp": 21100000000000.0,
+                    "universities": 8
+                },
+                {
+                    "name": "hiroshima",
+                    "score": 16.299,
+                    "population": 2799000.0,
+                    "gdp": 12700000000000.0,
+                    "universities": 8
+                },
+                {
+                    "name": "miyagi",
+                    "score": 13.701999999999998,
+                    "population": 2302000.0,
+                    "gdp": 10700000000000.0,
+                    "universities": 7
+                },
+                {
+                    "name": "niigata",
+                    "score": 12.351,
+                    "population": 2201000.0,
+                    "gdp": 9650000000000.0,
+                    "universities": 5
+                },
+                {
+                    "name": "okinawa",
+                    "score": 6.547,
+                    "population": 1467000.0,
+                    "gdp": 4880000000000.0,
+                    "universities": 2
+                },
+                {
+                    "name": "ishikawa",
+                    "score": 6.523,
+                    "population": 1133000.0,
+                    "gdp": 5090000000000.0,
+                    "universities": 3
+                }
+            ]
+        }
+    },
+    "selected_cities_example": [
+        {
+            "name": "aichi",
+            "display_name": "\u611b\u77e5\u770c\uff08\u540d\u53e4\u5c4b\uff09",
+            "role": "\u7b2c3\u90fd\u5e02",
+            "population": 6063727.074618634,
+            "share": 0.04806911891473877
+        },
+        {
+            "name": "osaka",
+            "display_name": "\u5927\u962a\u5e9c",
+            "role": "\u7b2c2\u90fd\u5e02",
+            "population": 25969834.249984276,
+            "share": 0.20587124641276214
+        }
+    ],
+    "execution_time_mean": 0.012868319327632586,
+    "execution_time_std": 0.00022817561642342546
+}

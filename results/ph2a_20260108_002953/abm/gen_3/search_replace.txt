@@ -1,0 +1,16 @@
+<NAME>
+select_cities_based_on_infrastructure
+</NAME>
+
+<DESCRIPTION>
+Enhance the city selection algorithm to consider infrastructure investment as a factor. By including infrastructure as part of the selection scoring, we aim to prioritize cities with better potential for development through improved connectivity and amenities. This can help in boosting migration and firm attraction, aligning with our goal of decentralization and reducing Tokyo's over-concentration.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.1)
+=======
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.1) + (c.infrastructure_investment * 0.05)
+>>>>>>> REPLACE
+
+</DIFF>

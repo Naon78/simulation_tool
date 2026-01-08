@@ -1,0 +1,102 @@
+{
+    "combined_score": 71.0,
+    "std_score": 0.0,
+    "num_runs": 3,
+    "all_runs": [
+        {
+            "combined_score": 71.0,
+            "tokyo_share_change": 0.0,
+            "multi_polarization_index": 0.0,
+            "new_core_growth_index": 1.0,
+            "new_core_growth_score": 70.0,
+            "literature_compliance_score": 1.0,
+            "agglomeration_quality": 0.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 0.0,
+            "bidirectional_mobility": 0.0,
+            "policy_continuity": 0.0,
+            "gdp_growth_rate_annual": 0.0,
+            "policy_cost_trillion": 0.0,
+            "cost_benefit_ratio": 0.0,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "none",
+            "final_tertiary_city": "none",
+            "selected_cities": [],
+            "policy_summary": {
+                "selected_cities": [],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {}
+            }
+        },
+        {
+            "combined_score": 71.0,
+            "tokyo_share_change": 0.0,
+            "multi_polarization_index": 0.0,
+            "new_core_growth_index": 1.0,
+            "new_core_growth_score": 70.0,
+            "literature_compliance_score": 1.0,
+            "agglomeration_quality": 0.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 0.0,
+            "bidirectional_mobility": 0.0,
+            "policy_continuity": 0.0,
+            "gdp_growth_rate_annual": 0.0,
+            "policy_cost_trillion": 0.0,
+            "cost_benefit_ratio": 0.0,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "none",
+            "final_tertiary_city": "none",
+            "selected_cities": [],
+            "policy_summary": {
+                "selected_cities": [],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {}
+            }
+        },
+        {
+            "combined_score": 71.0,
+            "tokyo_share_change": 0.0,
+            "multi_polarization_index": 0.0,
+            "new_core_growth_index": 1.0,
+            "new_core_growth_score": 70.0,
+            "literature_compliance_score": 1.0,
+            "agglomeration_quality": 0.0,
+            "firm_dispersion": 1.0,
+            "human_capital_investment": 0.0,
+            "bidirectional_mobility": 0.0,
+            "policy_continuity": 0.0,
+            "gdp_growth_rate_annual": 0.0,
+            "policy_cost_trillion": 0.0,
+            "cost_benefit_ratio": 0.0,
+            "cost_eff_score": 0.0,
+            "final_secondary_city": "none",
+            "final_tertiary_city": "none",
+            "selected_cities": [],
+            "policy_summary": {
+                "selected_cities": [],
+                "infrastructure_investment": {},
+                "university_policy": {},
+                "remote_work_policy": {},
+                "tax_incentives": {},
+                "policy_outputs": {}
+            }
+        }
+    ],
+    "policy_summary_example": {
+        "selected_cities": [],
+        "infrastructure_investment": {},
+        "university_policy": {},
+        "remote_work_policy": {},
+        "tax_incentives": {},
+        "policy_outputs": {}
+    },
+    "selected_cities_example": [],
+    "execution_time_mean": 6.52496237307787e-05,
+    "execution_time_std": 2.3053976982548394e-05
+}

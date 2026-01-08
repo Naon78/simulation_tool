@@ -1,0 +1,46 @@
+<NAME>
+dynamic_migration_flow_adjustment
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic migration flow adjustment based on the population growth rate. This change aims to better capture the effects of migration on city growth by scaling migration flows with a growth factor. This adjustment should help balance urban growth between cities more effectively.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        for c in candidates:
+            uni_attract = (city_uni[c.name] - tokyo_uni) * uni_attract_scale
+            wage_gap = (city_wage[c.name] - tokyo_wage)
+            wage_attract = (wage_gap / wage_gap_norm) * wage_attract_scale
+            total_attract = uni_attract + wage_attract
+
+            flow = tokyo.population * total_attract
+=======
+        growth_factor = gdp_growth * 12  # Approximate annual growth factor
+        for c in candidates:
+            uni_attract = (city_uni[c.name] - tokyo_uni) * uni_attract_scale
+            wage_gap = (city_wage[c.name] - tokyo_wage)
+            wage_attract = (wage_gap / wage_gap_norm) * wage_attract_scale
+            total_attract = uni_attract + wage_attract
+
+            flow = tokyo.population * total_attract * (1 + growth_factor)
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+enhance_policy_effects
+</NAME>
+
+<DESCRIPTION>
+Enhance the effects of policy interventions on selected cities by increasing the productivity boost factor. This emphasizes the role of strategic policy-making in accelerating city development, reflecting the importance of targeted interventions in regional economics.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                prod *= 1.02
+=======
+                prod *= 1.05
+>>>>>>> REPLACE
+
+</DIFF>

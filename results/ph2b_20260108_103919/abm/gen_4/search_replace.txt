@@ -1,0 +1,17 @@
+<NAME>
+dynamic_migration_sensitivity_in_step
+</NAME>
+
+<DESCRIPTION>
+Introduce dynamic migration sensitivity within the `step()` function. This simulates increasing migration sensitivity over time, reflecting real-world changes like better information dissemination or improved infrastructure.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        migration_sensitivity = model_params.get('migration_sensitivity', 0.00001)
+=======
+        initial_migration_sensitivity = model_params.get('migration_sensitivity', 0.00001)
+        migration_sensitivity = initial_migration_sensitivity * (1 + 0.001 * state.timestep)
+>>>>>>> REPLACE
+
+</DIFF>

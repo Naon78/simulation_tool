@@ -1,0 +1,199 @@
+{
+  "simulation_params": {
+    "years": 30,
+    "timesteps_per_year": 12,
+    "model_type": "multi_city"
+  },
+  "regions": {
+    "tokyo": {
+      "comment": "東京圏（東京・神奈川・埼玉・千葉）の合計",
+      "population": 37340000,
+      "gdp": 125400000000000,
+      "firms": 350,
+      "universities": 35,
+      "wage_monthly_male_yen": 441300,
+      "wage_monthly_female_yen": 322500,
+      "net_migration_2024": 79285
+    }
+  },
+  "candidate_cities": [
+    {
+      "name": "hokkaido",
+      "display_name": "北海道",
+      "population_2020": 5225000,
+      "population_2050_projection": 3621000,
+      "population_decline_rate": -0.307,
+      "gdp_estimate": 21100000000000,
+      "firms_estimate": 50,
+      "universities_estimate": 8,
+      "wage_monthly_male_yen": 347600,
+      "wage_monthly_female_yen": 253900,
+      "net_migration_2024": -6285,
+      "distance_from_tokyo_km": 835,
+      "regional_characteristics": "広域拠点、農業・観光"
+    },
+    {
+      "name": "aichi",
+      "display_name": "愛知県（名古屋）",
+      "population_2020": 7542000,
+      "population_2050_projection": 6887000,
+      "population_decline_rate": -0.087,
+      "gdp_estimate": 43700000000000,
+      "firms_estimate": 120,
+      "universities_estimate": 15,
+      "wage_monthly_male_yen": 396100,
+      "wage_monthly_female_yen": 278600,
+      "net_migration_2024": -7292,
+      "distance_from_tokyo_km": 350,
+      "regional_characteristics": "製造業中心、トヨタ本拠地"
+    },
+    {
+      "name": "osaka",
+      "display_name": "大阪府",
+      "population_2020": 8838000,
+      "population_2050_projection": 7563000,
+      "population_decline_rate": -0.144,
+      "gdp_estimate": 44700000000000,
+      "firms_estimate": 150,
+      "universities_estimate": 20,
+      "wage_monthly_male_yen": 409300,
+      "wage_monthly_female_yen": 302400,
+      "net_migration_2024": 16848,
+      "distance_from_tokyo_km": 515,
+      "regional_characteristics": "西日本経済中心、商業・サービス業"
+    },
+    {
+      "name": "ishikawa",
+      "display_name": "石川県（金沢）",
+      "population_2020": 1133000,
+      "population_2050_projection": 858000,
+      "population_decline_rate": -0.243,
+      "gdp_estimate": 5090000000000,
+      "firms_estimate": 15,
+      "universities_estimate": 3,
+      "wage_monthly_male_yen": 350900,
+      "wage_monthly_female_yen": 258300,
+      "net_migration_2024": -4176,
+      "distance_from_tokyo_km": 450,
+      "regional_characteristics": "北陸新幹線延伸、伝統工芸・観光"
+    },
+    {
+      "name": "fukuoka",
+      "display_name": "福岡県",
+      "population_2020": 5135000,
+      "population_2050_projection": 4742000,
+      "population_decline_rate": -0.077,
+      "gdp_estimate": 22000000000000,
+      "firms_estimate": 70,
+      "universities_estimate": 12,
+      "wage_monthly_male_yen": 361000,
+      "wage_monthly_female_yen": 265200,
+      "net_migration_2024": 9502,
+      "distance_from_tokyo_km": 1100,
+      "regional_characteristics": "アジアゲートウェイ、スタートアップ都市"
+    },
+    {
+      "name": "okinawa",
+      "display_name": "沖縄県",
+      "population_2020": 1467000,
+      "population_2050_projection": 1330000,
+      "population_decline_rate": -0.093,
+      "gdp_estimate": 4880000000000,
+      "firms_estimate": 12,
+      "universities_estimate": 2,
+      "wage_monthly_male_yen": 319500,
+      "wage_monthly_female_yen": 242300,
+      "net_migration_2024": -2068,
+      "distance_from_tokyo_km": 1600,
+      "regional_characteristics": "観光・基地経済、若年層多い"
+    },
+    {
+      "name": "miyagi",
+      "display_name": "宮城県（仙台）",
+      "population_2020": 2302000,
+      "population_2050_projection": 1843000,
+      "population_decline_rate": -0.199,
+      "gdp_estimate": 10700000000000,
+      "firms_estimate": 35,
+      "universities_estimate": 7,
+      "wage_monthly_male_yen": 354200,
+      "wage_monthly_female_yen": 259100,
+      "net_migration_2024": -2989,
+      "distance_from_tokyo_km": 350,
+      "regional_characteristics": "東北中核、復興需要"
+    },
+    {
+      "name": "niigata",
+      "display_name": "新潟県",
+      "population_2020": 2201000,
+      "population_2050_projection": 1467000,
+      "population_decline_rate": -0.333,
+      "gdp_estimate": 9650000000000,
+      "firms_estimate": 30,
+      "universities_estimate": 5,
+      "wage_monthly_male_yen": 325200,
+      "wage_monthly_female_yen": 242400,
+      "net_migration_2024": -5782,
+      "distance_from_tokyo_km": 340,
+      "regional_characteristics": "日本海側拠点、農業・製造業"
+    },
+    {
+      "name": "hiroshima",
+      "display_name": "広島県",
+      "population_2020": 2799000,
+      "population_2050_projection": 2186000,
+      "population_decline_rate": -0.219,
+      "gdp_estimate": 12700000000000,
+      "firms_estimate": 40,
+      "universities_estimate": 8,
+      "wage_monthly_male_yen": 360800,
+      "wage_monthly_female_yen": 262500,
+      "net_migration_2024": -1523,
+      "distance_from_tokyo_km": 800,
+      "regional_characteristics": "中国地方中核、平和都市"
+    }
+  ],
+  "other_regions": {
+    "comment": "上記候補都市と東京圏を除く、その他地域の合計",
+    "population": 52164000,
+    "gdp": 360000000000000,
+    "firms": 650,
+    "universities": 65
+  },
+  "economic_structure": {
+    "manufacturing_share_tokyo": 0.15,
+    "manufacturing_share_aichi": 0.40,
+    "manufacturing_share_osaka": 0.25,
+    "manufacturing_share_others": 0.30,
+    "services_share_tokyo": 0.75,
+    "services_share_others": 0.50
+  },
+  "firm_characteristics": {
+    "agglomeration_elasticity": 0.05,
+    "trade_cost_baseline": 0.15,
+    "firm_mobility_monthly": 0.001
+  },
+  "demographic_params": {
+    "base_birth_rate_tokyo": 0.00080,
+    "base_birth_rate_regional": 0.00096,
+    "base_death_rate": 0.00111,
+    "age_structure_young_share_tokyo": 0.25,
+    "age_structure_young_share_regional": 0.20
+  },
+  "housing_market": {
+    "tokyo_housing_cost_base_yen": 150000,
+    "regional_housing_cost_base_yen": 60000,
+    "housing_supply_elasticity_tokyo": 0.3,
+    "housing_supply_elasticity_regional": 0.6
+  },
+  "infrastructure": {
+    "shinkansen_cities": ["tokyo", "aichi", "osaka", "miyagi", "niigata", "ishikawa"],
+    "airport_hub_cities": ["tokyo", "osaka", "aichi", "fukuoka", "hokkaido", "okinawa"],
+    "expressway_coverage": 0.85
+  },
+  "government_structure": {
+    "central_government_tokyo_share": 0.95,
+    "prefectural_government_distribution": "distributed",
+    "regulatory_agencies_tokyo_concentration": 0.90
+  }
+}

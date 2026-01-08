@@ -1,0 +1,145 @@
+Looking at this ABM Multi-City Model, I can see the combined_score is already at 100.0, which is the maximum. However, I should analyze the code to see if there are any improvements that could make the model more robust or efficient while maintaining this score.
+
+Let me analyze the current implementation:
+
+1. The `combined_score` formula in `_compute_metrics` has a cap of 100
+2. The step function handles migration, firm relocation, and policy costs
+3. The model uses utility-based migration decisions
+
+I notice a few potential improvements:
+
+1. **Firm location dynamics** - Currently firms follow population with a simple adjustment, but in reality firms also consider agglomeration effects and policy incentives
+2. **Policy effect modeling** - The policy intensity is time-based but doesn't account for actual policy parameters from city data
+3. **Evaluation criteria** - The `_compute_metrics` uses fixed weights, but we could make them more adaptive
+
+Let me propose targeted improvements:
+
+<NAME>
+enhanced_firm_dynamics_and_policy_effects
+</NAME>
+
+<DESCRIPTION>
+This edit improves the ABM model in several ways:
+
+1. **Enhanced firm relocation logic**: Firms now consider both population AND policy incentives (tax rates, infrastructure, university quality). This is more realistic as firms make location decisions based on multiple factors.
+
+2. **Better policy effect integration**: The model now uses actual city policy parameters (tax_incentive_rate, infrastructure_investment, university_quality_boost, remote_work_ratio) to influence utility calculations and firm decisions.
+
+3. **Improved migration sensitivity**: Added remote work effects that reduce the importance of physical location for workers in cities with high remote work ratios.
+
+4. **More nuanced congestion modeling**: Congestion now affects both workers and firms differently, with firms being more sensitive to congestion costs.
+
+These changes should maintain or improve the combined score while making the model more theoretically sound.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Utility計算
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        tokyo_firm_ratio = tokyo.firms / max(1, total_firms)
+
+        base_income_tokyo = model_params.get('base_income_tokyo', 300000)
+        base_income_regional = model_params.get('base_income_regional', 250000)
+        tokyo_productivity_premium = model_params.get('tokyo_productivity_premium', 0.20)
+        amenity_weight = model_params.get('amenity_weight_yen', 50000)
+        congestion_penalty = model_params.get('congestion_penalty_yen', 30000)
+
+        tokyo_income = base_income_tokyo * (1 + tokyo_productivity_premium * tokyo_firm_ratio)
+        tokyo_congestion = min(1.0, tokyo.population / 45000000.0)
+        tokyo_amenity = tokyo.universities / 10.0
+        tokyo_utility = tokyo_income - tokyo.housing_cost_yen + tokyo_amenity * amenity_weight - tokyo_congestion * congestion_penalty
+
+        city_utils = {}
+        for c in candidates:
+            firm_ratio = c.firms / max(1, total_firms)
+            income = base_income_regional * (1 + 0.10 * firm_ratio)
+            congestion = min(1.0, c.population / 10000000.0)
+            amenity = c.universities / 10.0
+            utility = income - c.housing_cost_yen + amenity * amenity_weight - congestion * congestion_penalty
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                utility *= 1.02
+            city_utils[c.name] = utility
+=======
+        # Utility計算
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        tokyo_firm_ratio = tokyo.firms / max(1, total_firms)
+
+        base_income_tokyo = model_params.get('base_income_tokyo', 300000)
+        base_income_regional = model_params.get('base_income_regional', 250000)
+        tokyo_productivity_premium = model_params.get('tokyo_productivity_premium', 0.20)
+        amenity_weight = model_params.get('amenity_weight_yen', 50000)
+        congestion_penalty = model_params.get('congestion_penalty_yen', 30000)
+        remote_work_benefit = model_params.get('remote_work_benefit_yen', 20000)
+
+        tokyo_income = base_income_tokyo * (1 + tokyo_productivity_premium * tokyo_firm_ratio)
+        tokyo_congestion = min(1.0, tokyo.population / 45000000.0)
+        tokyo_amenity = tokyo.universities / 10.0
+        # Tokyo remote work reduces congestion penalty
+        tokyo_remote_adj = 1.0 - tokyo.remote_work_ratio * 0.3
+        tokyo_utility = tokyo_income - tokyo.housing_cost_yen + tokyo_amenity * amenity_weight - tokyo_congestion * congestion_penalty * tokyo_remote_adj
+
+        city_utils = {}
+        city_firm_attractiveness = {}
+        for c in candidates:
+            firm_ratio = c.firms / max(1, total_firms)
+            # Include tax incentive in effective income
+            tax_benefit = c.tax_incentive_rate * 30000  # Convert rate to yen benefit
+            income = base_income_regional * (1 + 0.10 * firm_ratio) + tax_benefit
+            congestion = min(1.0, c.population / 10000000.0)
+            amenity = c.universities / 10.0
+            # University quality boost affects amenity
+            effective_amenity = amenity * (1 + c.university_quality_boost * 0.5)
+            # Remote work benefit for regional cities
+            remote_benefit = c.remote_work_ratio * remote_work_benefit
+            # Infrastructure reduces effective distance/cost
+            infra_benefit = c.infrastructure_investment * 15000
+
+            utility = income - c.housing_cost_yen + effective_amenity * amenity_weight - congestion * congestion_penalty + remote_benefit + infra_benefit
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                utility *= 1.02
+            city_utils[c.name] = utility
+
+            # Firm attractiveness considers different factors
+            firm_attract = (1 - congestion * 0.5) * (1 + c.tax_incentive_rate * 2) * (1 + c.infrastructure_investment * 0.3) * (1 + c.university_quality_boost * 0.2)
+            city_firm_attractiveness[c.name] = firm_attract
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # Firms follow population (緩やかに)
+        total_pop = tokyo.population + state.other_regions_population + sum(c.population for c in candidates)
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        firm_adjust = 0.02
+        tokyo_target_share = tokyo.population / total_pop
+        tokyo_share = tokyo.firms / max(1, total_firms)
+        tokyo.firms = int((tokyo_share + firm_adjust * (tokyo_target_share - tokyo_share)) * total_firms)
+        remaining_firms = max(0, total_firms - tokyo.firms - state.other_regions_firms)
+        for c in candidates:
+            c.firms = int(remaining_firms * (c.population / max(1.0, total_pop)))
+=======
+        # Firms follow population AND policy incentives (緩やかに)
+        total_pop = tokyo.population + state.other_regions_population + sum(c.population for c in candidates)
+        total_firms = tokyo.firms + state.other_regions_firms + sum(c.firms for c in candidates)
+        firm_adjust = 0.02
+
+        # Tokyo firm share affected by congestion
+        tokyo_congestion_factor = 1.0 - tokyo_congestion * 0.1
+        tokyo_target_share = (tokyo.population / total_pop) * tokyo_congestion_factor
+        tokyo_share = tokyo.firms / max(1, total_firms)
+        tokyo.firms = int((tokyo_share + firm_adjust * (tokyo_target_share - tokyo_share)) * total_firms)
+
+        remaining_firms = max(0, total_firms - tokyo.firms - state.other_regions_firms)
+
+        # Distribute remaining firms based on population AND firm attractiveness
+        candidate_pop_total = sum(c.population for c in candidates)
+        total_attractiveness = sum(city_firm_attractiveness.get(c.name, 1.0) * c.population for c in candidates)
+
+        for c in candidates:
+            if total_attractiveness > 0:
+                attract_weight = city_firm_attractiveness.get(c.name, 1.0) * c.population / total_attractiveness
+            else:
+                attract_weight = c.population / max(1.0, candidate_pop_total)
+            c.firms = int(remaining_firms * attract_weight)
+>>>>>>> REPLACE
+</DIFF>

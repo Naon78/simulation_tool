@@ -1,0 +1,26 @@
+Let's focus on improvements within the `step` method instead. Here's how we can enhance it:
+
+<NAME>
+dynamic_trade_costs
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic trade cost adjustment based on city connectivity and growth potential. This approach modifies trade costs based on how well-connected a city is, encouraging investment in cities with better infrastructure and growth potential.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        trade_cost = state.extra_state.get(
+            'trade_cost_baseline',
+            model_params.get('trade_cost', 0.10)
+        )
+=======
+        # Dynamic trade cost adjustment based on city connectivity
+        connectivity_factor = 0.01 * sum(c.population for c in state.candidate_cities if c.is_selected_as_secondary or c.is_selected_as_tertiary)
+        trade_cost = max(0.05, state.extra_state.get(
+            'trade_cost_baseline',
+            model_params.get('trade_cost', 0.10)
+        ) - connectivity_factor)
+>>>>>>> REPLACE
+
+</DIFF>

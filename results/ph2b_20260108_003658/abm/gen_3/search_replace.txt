@@ -1,0 +1,44 @@
+<NAME>
+dynamic_congestion_penalty
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic congestion penalty that adjusts based on the city's remote work ratio. This change aims to reflect how increased remote work can mitigate congestion, thus influencing migration flows more realistically.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        congestion_penalty = model_params.get('congestion_penalty_yen', 30000)
+=======
+        # Dynamic congestion penalty reflecting remote work
+        congestion_penalty_base = model_params.get('congestion_penalty_yen', 30000)
+        tokyo_congestion_penalty = congestion_penalty_base * (1 - tokyo.remote_work_ratio * 0.3)
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+enhanced_firm_distribution
+</NAME>
+
+<DESCRIPTION>
+Enhance firm distribution by incorporating firm attractiveness. This improvement considers additional factors such as tax incentives, infrastructure investments, and university quality to better distribute firms across cities.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        for c in candidates:
+            c.firms = int(remaining_firms * (c.population / max(1.0, total_pop)))
+=======
+        candidate_pop_total = sum(c.population for c in candidates)
+        total_attractiveness = sum(city_firm_attractiveness.get(c.name, 1.0) * c.population for c in candidates)
+
+        for c in candidates:
+            if total_attractiveness > 0:
+                attract_weight = city_firm_attractiveness.get(c.name, 1.0) * c.population / total_attractiveness
+            else:
+                attract_weight = c.population / max(1.0, candidate_pop_total)
+            c.firms = int(remaining_firms * attract_weight)
+>>>>>>> REPLACE
+
+</DIFF>

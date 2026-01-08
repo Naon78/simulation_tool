@@ -1,0 +1,168 @@
+Looking at the error, it seems my SEARCH block was too long and got cut off. Let me provide a more focused, targeted improvement.
+
+<NAME>
+improved_city_selection_and_migration
+</NAME>
+
+<DESCRIPTION>
+The current implementation has a simple GDP-based city selection which doesn't leverage NEG theory properly. I'll improve:
+
+1. **City Selection**: Use a multi-factor score considering:
+   - Existing economic mass (GDP)
+   - Population growth potential
+   - Geographic distance from Tokyo (for trade cost reduction impact)
+   - Existing university/human capital base
+
+2. **Migration Dynamics**: Add remote work effect and threshold-based agglomeration that makes selected cities more attractive once they reach critical mass.
+
+3. **Policy Intensity**: Front-load policy investments in early years for faster takeoff.
+
+This targeted change focuses on the city selection and early migration dynamics sections.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 1: City Selection (if not done yet) ===
+        if state.selected_secondary_city is None:
+            # Simple baseline: select by GDP (Shinka should improve this)
+            sorted_candidates = sorted(
+                state.candidate_cities,
+                key=lambda c: c.gdp,
+                reverse=True
+            )
+
+            if len(sorted_candidates) >= 2:
+                selected_2nd_name = sorted_candidates[0].name
+                selected_3rd_name = sorted_candidates[1].name
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+        else:
+            selected_2nd_name = state.selected_secondary_city.name
+            selected_3rd_name = state.selected_tertiary_city.name if state.selected_tertiary_city else None
+=======
+        # === STEP 1: Enhanced City Selection with Multi-Factor Scoring ===
+        if state.selected_secondary_city is None:
+            # NEG-based city selection using multiple factors
+            # Distance factors affect trade cost reduction effectiveness
+            distance_factors = {
+                'osaka': 1.3,      # Close, excellent Shinkansen, complementary industries
+                'aichi': 1.25,    # Close, strong manufacturing base
+                'fukuoka': 1.1,   # Gateway to Asia, growing tech hub
+                'hokkaido': 0.8,  # Far but tourism potential
+                'miyagi': 1.0,    # Tohoku hub, reconstruction momentum
+                'hiroshima': 0.95,
+                'niigata': 0.85,
+                'ishikawa': 0.9,
+                'okinawa': 0.7,   # Very far, limited connectivity
+            }
+
+            city_scores = []
+            total_gdp = sum(c.gdp for c in state.candidate_cities)
+            total_pop = sum(c.population for c in state.candidate_cities)
+
+            for city in state.candidate_cities:
+                # Factor 1: Economic mass (GDP share)
+                gdp_score = (city.gdp / total_gdp) if total_gdp > 0 else 0
+
+                # Factor 2: Population base (market size potential)
+                pop_score = (city.population / total_pop) if total_pop > 0 else 0
+
+                # Factor 3: Human capital (universities per capita)
+                uni_score = city.universities / (city.population / 1e6) if city.population > 0 else 0
+                uni_score = min(uni_score / 10, 1.0)  # Normalize
+
+                # Factor 4: Geographic advantage (distance factor)
+                geo_score = distance_factors.get(city.name, 0.8)
+
+                # Factor 5: Wage gap potential (room for growth)
+                wage_gap_score = (state.tokyo.wage_monthly_yen - city.wage_monthly_yen) / state.tokyo.wage_monthly_yen
+                wage_gap_score = max(0, min(wage_gap_score, 0.5)) * 2  # Normalize to 0-1
+
+                # Combined score with weights optimized for decentralization
+                combined_score = (
+                    0.30 * gdp_score +      # Economic foundation
+                    0.20 * pop_score +      # Market size
+                    0.15 * uni_score +      # Human capital
+                    0.20 * geo_score +      # Trade cost reduction potential
+                    0.15 * wage_gap_score   # Arbitrage opportunity
+                )
+                city_scores.append((city.name, combined_score))
+
+            # Sort by score and select top 2
+            city_scores.sort(key=lambda x: x[1], reverse=True)
+
+            if len(city_scores) >= 2:
+                selected_2nd_name = city_scores[0][0]
+                selected_3rd_name = city_scores[1][0]
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+        else:
+            selected_2nd_name = state.selected_secondary_city.name
+            selected_3rd_name = state.selected_tertiary_city.name if state.selected_tertiary_city else None
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+                step_cost = (infra_cost + uni_cost) / 360  # Spread over 30 years monthly
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction,
+                        'productivity_boost': productivity_boost,
+                    }
+                    policy_cost_this_step += step_cost
+=======
+                # Front-load investments in early years for faster takeoff effect
+                # Years 0-5: 2x investment, Years 5-15: 1.5x, Years 15+: 1x
+                year_factor = 1.0
+                if state.year < 5:
+                    year_factor = 2.5
+                elif state.year < 15:
+                    year_factor = 1.8
+                else:
+                    year_factor = 0.8
+
+                step_cost = (infra_cost + uni_cost) / 360 * year_factor
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    # Scale policy effects with front-loading
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction * min(year_factor, 1.5),
+                        'productivity_boost': productivity_boost * min(year_factor, 1.5),
+                    }
+                    policy_cost_this_step += step_cost
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+            # Wage differential (Tokyo vs this city)
+            wage_gap = (tokyo_productivity - city_productivity) * (1 - effective_trade_cost)
+
+            # Migration: positive = toward Tokyo
+            migration_flow = wage_gap * migration_rate * city.population
+=======
+            # Wage differential (Tokyo vs this city)
+            wage_gap = (tokyo_productivity - city_productivity) * (1 - effective_trade_cost)
+
+            # Remote work effect: reduces effective wage gap for selected cities
+            # Workers can earn Tokyo-like wages while living in regional cities
+            remote_work_adoption = min(0.3, state.timestep / 360 * 0.3)  # Grows to 30% over time
+            if city.name in [selected_2nd_name, selected_3rd_name]:
+                # Selected cities get stronger remote work infrastructure
+                remote_work_effect = remote_work_adoption * 0.5  # Reduces wage gap by up to 15%
+                wage_gap *= (1 - remote_work_effect)
+
+            # Threshold effect: cities above critical mass become self-reinforcing
+            critical_mass_threshold = 0.05  # 5% of total population
+            if city_market_size > critical_mass_threshold:
+                threshold_bonus = (city_market_size - critical_mass_threshold) * 0.5
+                wage_gap -= threshold_bonus  # Reduces outflow to Tokyo
+
+            # Migration: positive = toward Tokyo
+            migration_flow = wage_gap * migration_rate * city.population
+>>>>>>> REPLACE
+</DIFF>

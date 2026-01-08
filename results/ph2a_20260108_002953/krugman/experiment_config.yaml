@@ -1,0 +1,110 @@
+database_config:
+  archive_size: 50
+  db_path: results/ph2a_20260108_002953/krugman/evolution_db.sqlite
+  elite_selection_ratio: 0.3
+  embedding_model: text-embedding-3-small
+  enforce_island_separation: true
+  exploitation_alpha: 1.0
+  exploitation_ratio: 0.2
+  island_elitism: true
+  migration_interval: 5
+  migration_rate: 0.2
+  num_archive_inspirations: 5
+  num_beams: 5
+  num_islands: 5
+  num_top_k_inspirations: 2
+  parent_selection_lambda: 10.0
+  parent_selection_strategy: power_law
+evolution_config:
+  code_embed_sim_threshold: 1.0
+  embedding_model: text-embedding-3-small
+  init_program_path: /Users/naon/python/sakana/usecase_evol/simulation_tool/src/ph2_initial_krugman_v2.py
+  job_type: local
+  language: python
+  llm_dynamic_selection: null
+  llm_dynamic_selection_kwargs: {}
+  llm_kwargs: {}
+  llm_models: &id001 !!python/object:omegaconf.listconfig.ListConfig
+    _content:
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 0
+        object_type: null
+        optional: true
+        ref_type: &id002 !!python/name:typing.Any ''
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - &id003 !!python/name:builtins.dict ''
+      _parent: *id001
+      _val: claude-opus-4-5
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 1
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id001
+      _val: gpt-4o-2024-08-06
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: !!python/name:builtins.int ''
+      object_type: !!python/name:builtins.list ''
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  max_novelty_attempts: 3
+  max_parallel_jobs: 4
+  max_patch_attempts: 5
+  max_patch_resamples: 3
+  meta_llm_kwargs: {}
+  meta_llm_models: null
+  meta_max_recommendations: 5
+  meta_rec_interval: null
+  novelty_llm_kwargs: {}
+  novelty_llm_models: null
+  num_generations: 5
+  patch_type_probs:
+  - 1.0
+  patch_types:
+  - diff
+  results_dir: ./results/ph2a_20260108_002953/krugman
+  task_sys_msg: "You are an expert in New Economic Geography - Phase 2: Multi-City\
+    \ Polarization\n\nMISSION: Create a multi-city model to reduce Tokyo over-concentration\
+    \ by developing 2nd & 3rd core cities.\n\nMODEL STRUCTURE:\n- Tokyo (fixed primary\
+    \ city)\n- 9 Candidate cities: Hokkaido, Aichi, Osaka, Ishikawa, Fukuoka, Okinawa,\
+    \ Miyagi, Niigata, Hiroshima\n- Your task: SELECT which 2 cities become 2nd &\
+    \ 3rd cores, and DESIGN policies to make them successful\n\nCORE MECHANISMS (Krugman\
+    \ NEG):\n- Multi-region forward/backward linkages (CES price index across N cities)\n\
+    - Agglomeration economies with threshold effects\n- Trade costs (reducible via\
+    \ infrastructure investment)\n- Manufacturing mobility vs services stickiness\n\
+    \nPOLICY TOOLS YOU CAN USE:\n1. Infrastructure: Shinkansen extension, expressways\
+    \ \u2192 reduce trade_cost\n2. Universities: Establish new national universities\
+    \ \u2192 boost human capital\n3. Remote work: Enable Tokyo-wage + regional-living\
+    \ \u2192 change utility\n4. Tax incentives: Corporate tax breaks \u2192 attract\
+    \ headquarters\n\nOPTIMIZATION GOALS:\n- Tokyo share: 29.6% \u2192 <25% (reduce\
+    \ by 4.6+pt)\n- 2nd city share: reach 10-12%\n- 3rd city share: reach 6-8%\n-\
+    \ Policy cost: <20 trillion yen total\n- Cost-benefit ratio: >3.0 (3 yen GDP gain\
+    \ per 1 yen spent)\n- National GDP growth: maintain 1.0-1.5% annually\n\nCONSTRAINTS:\n\
+    - Must select 2 cities from 9 candidates (not predetermined!)\n- Gradual changes\
+    \ only (max 1.2% monthly population change)\n- Anti-Goodhart validators must pass\n\
+    - Policies must be realistic (no forced migration)\n\nEVOLVE: Implement step()\
+    \ to (1) select cities, (2) apply policies, (3) simulate multi-city dynamics\n"
+  use_text_feedback: false
+job_config:
+  conda_env: null
+  eval_program_path: /Users/naon/python/sakana/usecase_evol/simulation_tool/src/ph2_evaluate_v2.py
+  extra_cmd_args: {}
+  time: null
+results_directory: results/ph2a_20260108_002953/krugman
+timestamp: '2026-01-08T00:29:54.898051'

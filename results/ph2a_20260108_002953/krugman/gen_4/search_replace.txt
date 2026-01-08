@@ -1,0 +1,55 @@
+<NAME>
+enhanced_city_selection
+</NAME>
+
+<DESCRIPTION>
+Improve the city selection process by incorporating a multi-criteria scoring system, taking into account economic base, university density, population growth potential, and geographic diversity. This method is inspired by New Economic Geography principles and aims to select cities that can effectively reduce Tokyo's over-concentration while encouraging balanced regional development.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 1: City Selection (if not done yet) ===
+=======
+        # === STEP 1: Enhanced City Selection with Multi-Criteria Scoring ===
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+            # Simple baseline: select by GDP (Shinka should improve this)
+            sorted_candidates = sorted(
+                state.candidate_cities,
+                key=lambda c: c.gdp,
+                reverse=True
+            )
+
+            if len(sorted_candidates) >= 2:
+                selected_2nd_name = sorted_candidates[0].name
+                selected_3rd_name = sorted_candidates[1].name
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+=======
+            # Score all candidates
+            city_scores = []
+            for city in state.candidate_cities:
+                score = self._compute_city_selection_score(city, state, total_population, True)
+                city_scores.append((city.name, score))
+
+            # Sort by score descending
+            city_scores.sort(key=lambda x: x[1], reverse=True)
+
+            # Select top city as 2nd
+            selected_2nd_name = city_scores[0][0]
+
+            # For 3rd city, prefer geographic diversity from 2nd city
+            selected_2nd_region = self._get_city_region(selected_2nd_name)
+
+            # Re-score remaining cities with diversity bonus
+            remaining_scores = []
+            for city_name, base_score in city_scores[1:]:
+                city_region = self._get_city_region(city_name)
+                diversity_bonus = 0.15 if city_region != selected_2nd_region else 0.0
+                remaining_scores.append((city_name, base_score + diversity_bonus))
+
+            remaining_scores.sort(key=lambda x: x[1], reverse=True)
+            selected_3rd_name = remaining_scores[0][0] if remaining_scores else None
+>>>>>>> REPLACE
+</DIFF>

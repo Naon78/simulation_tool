@@ -1,0 +1,33 @@
+<NAME>
+dynamic_policy_intensity
+</NAME>
+
+<DESCRIPTION>
+Introduce a dynamic policy intensity adjustment based on the time elapsed since the start of the simulation. This change allows the policy intensity to increase more rapidly at the beginning and stabilize over time, ensuring more efficient allocation of resources in earlier stages and preventing overspending later.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0)
+=======
+        policy_intensity = min(1.0, (np.log(state.timestep + 1) + 1) / 4.8)
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+enhanced_selection_scoring
+</NAME>
+
+<DESCRIPTION>
+Refine the city selection scoring mechanism by adding a weight to GDP and university count to balance the influence of population size. This change aims to ensure a more balanced selection of cities that also considers economic and educational potential.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)
+=======
+                score = (c.population / 1e6) + (c.gdp / 1e12 * 0.5) + (c.universities * 0.3)
+>>>>>>> REPLACE
+
+</DIFF>

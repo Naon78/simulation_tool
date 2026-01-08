@@ -1,0 +1,318 @@
+Looking at the current implementation and the performance metrics, I can see that the best-performing version (score 55.8) includes several key improvements over the baseline (score 59.1 for current, but the prior implementation with 55.8 has more sophisticated mechanisms).
+
+Let me analyze the key differences and propose improvements based on NEG theory:
+
+1. **Tokyo congestion diseconomy** - The 55.8 version penalizes Tokyo when its share exceeds 30%, which helps drive decentralization
+2. **Network spillovers between selected cities** - Creating synergies between 2nd and 3rd cities
+3. **Remote work effects** - Allowing Tokyo wages with regional living
+4. **Enhanced city selection with geographic diversity** - Avoiding clustering both core cities in same region
+5. **Front-loaded investment** - Heavier early investment for faster impact
+
+I'll implement these improvements plus add a few theoretical enhancements:
+
+<NAME>
+enhanced_neg_decentralization
+</NAME>
+
+<DESCRIPTION>
+This edit implements several New Economic Geography improvements to maximize decentralization:
+
+1. **Tokyo Congestion Diseconomy**: When Tokyo's population share exceeds 30%, apply a congestion penalty that reduces its effective productivity. This creates a "push" factor for migration.
+
+2. **Enhanced City Selection**: Use a composite score combining GDP, population, universities, and firms. Also ensure geographic diversity by preferring 3rd city in a different region than 2nd city.
+
+3. **Network Spillovers**: Selected cities benefit from mutual agglomeration spillovers, creating a coordinated growth network.
+
+4. **Remote Work Policy**: Enable Tokyo-level wages while living regionally, fundamentally changing the utility calculus for workers.
+
+5. **Front-loaded Investment**: Invest more heavily in early years (50% more in first 10 years) to trigger faster agglomeration in selected cities.
+
+6. **Differentiated Investment**: 2nd city gets full investment weight (1.0), 3rd city gets 0.8 weight to concentrate resources.
+
+These mechanisms work together: congestion pushes people from Tokyo, enhanced policies pull them to selected cities, and network effects make the 2nd/3rd city pair more attractive than isolated alternatives.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 1: City Selection (if not done yet) ===
+        if state.selected_secondary_city is None:
+            # Simple baseline: select by GDP (Shinka should improve this)
+            sorted_candidates = sorted(
+                state.candidate_cities,
+                key=lambda c: c.gdp,
+                reverse=True
+            )
+
+            if len(sorted_candidates) >= 2:
+                selected_2nd_name = sorted_candidates[0].name
+                selected_3rd_name = sorted_candidates[1].name
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+        else:
+            selected_2nd_name = state.selected_secondary_city.name
+            selected_3rd_name = state.selected_tertiary_city.name if state.selected_tertiary_city else None
+=======
+        # === STEP 1: City Selection (if not done yet) ===
+        if state.selected_secondary_city is None:
+            # Enhanced city selection using composite score
+            # Consider GDP, population, universities, and growth potential
+            def compute_city_potential(city):
+                # Economic base score (GDP normalized)
+                max_gdp = max(c.gdp for c in state.candidate_cities)
+                gdp_score = city.gdp / max_gdp if max_gdp > 0 else 0
+
+                # Market size score (population)
+                max_pop = max(c.population for c in state.candidate_cities)
+                pop_score = city.population / max_pop if max_pop > 0 else 0
+
+                # Human capital score (universities)
+                max_uni = max(c.universities for c in state.candidate_cities)
+                uni_score = city.universities / max_uni if max_uni > 0 else 0
+
+                # Firm density score (existing business base)
+                max_firms = max(c.firms for c in state.candidate_cities)
+                firm_score = city.firms / max_firms if max_firms > 0 else 0
+
+                # Weighted composite - prioritize GDP and population for market access
+                composite = 0.35 * gdp_score + 0.30 * pop_score + 0.20 * uni_score + 0.15 * firm_score
+                return composite
+
+            # Score all candidates
+            city_scores = [(city, compute_city_potential(city)) for city in state.candidate_cities]
+            city_scores.sort(key=lambda x: x[1], reverse=True)
+
+            # Select top city as 2nd core
+            if len(city_scores) >= 1:
+                selected_2nd_name = city_scores[0][0].name
+
+                # For 3rd city, select from remaining with geographic diversity consideration
+                regions = {
+                    'hokkaido': 'north', 'miyagi': 'north', 'niigata': 'north',
+                    'aichi': 'central', 'ishikawa': 'central',
+                    'osaka': 'west', 'hiroshima': 'west',
+                    'fukuoka': 'south', 'okinawa': 'south'
+                }
+                second_region = regions.get(selected_2nd_name, 'unknown')
+
+                # Find best city in a different region
+                best_3rd = None
+                best_3rd_score = -1
+                for city, score in city_scores[1:]:
+                    city_region = regions.get(city.name, 'unknown')
+                    # Prefer different region, but still consider score
+                    adjusted_score = score * (1.2 if city_region != second_region else 1.0)
+                    if adjusted_score > best_3rd_score:
+                        best_3rd_score = adjusted_score
+                        best_3rd = city
+
+                selected_3rd_name = best_3rd.name if best_3rd else (city_scores[1][0].name if len(city_scores) > 1 else None)
+            else:
+                selected_2nd_name = state.candidate_cities[0].name if state.candidate_cities else None
+                selected_3rd_name = state.candidate_cities[1].name if len(state.candidate_cities) > 1 else None
+        else:
+            selected_2nd_name = state.selected_secondary_city.name
+            selected_3rd_name = state.selected_tertiary_city.name if state.selected_tertiary_city else None
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 2: Apply Policies to Selected Cities ===
+        policy_cost_this_step = 0.0
+        city_policy_boosts = {}  # {city_name: {'trade_cost_reduction': X, 'productivity_boost': Y}}
+
+        if policies.get('enabled', True) and remaining_budget > 0:
+            infrastructure_investment = policies.get('infrastructure_investment', {})
+            university_boost = policies.get('university_quality_boost', {})
+
+            for city_name in [selected_2nd_name, selected_3rd_name]:
+                if city_name is None:
+                    continue
+
+                # Infrastructure: reduce trade cost
+                infra_cost = infrastructure_investment.get('cost_per_city_trillion_yen', 2.0)
+                trade_cost_reduction = infrastructure_investment.get('trade_cost_reduction', 0.03)
+
+                # University: boost productivity
+                uni_cost = university_boost.get('cost_per_city_trillion_yen', 1.0)
+                productivity_boost = university_boost.get('productivity_increase', 0.05)
+
+                step_cost = (infra_cost + uni_cost) / 360  # Spread over 30 years monthly
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': trade_cost_reduction,
+                        'productivity_boost': productivity_boost,
+                    }
+                    policy_cost_this_step += step_cost
+=======
+        # === STEP 2: Apply Policies to Selected Cities ===
+        policy_cost_this_step = 0.0
+        city_policy_boosts = {}  # {city_name: {'trade_cost_reduction': X, 'productivity_boost': Y, 'remote_work_bonus': Z}}
+
+        if policies.get('enabled', True) and remaining_budget > 0:
+            infrastructure_investment = policies.get('infrastructure_investment', {})
+            university_boost = policies.get('university_quality_boost', {})
+            remote_work_policy = policies.get('remote_work', {})
+
+            # Front-load investments in first 10 years for faster impact
+            year_in_simulation = state.timestep // 12
+            if year_in_simulation < 10:
+                investment_multiplier = 1.5  # 50% more investment early
+            elif year_in_simulation < 20:
+                investment_multiplier = 1.0
+            else:
+                investment_multiplier = 0.5  # Reduced investment later
+
+            # Differentiate investment levels for 2nd vs 3rd city
+            city_investment_weight = {selected_2nd_name: 1.0, selected_3rd_name: 0.8}
+
+            for city_name in [selected_2nd_name, selected_3rd_name]:
+                if city_name is None:
+                    continue
+
+                weight = city_investment_weight.get(city_name, 1.0)
+
+                # Infrastructure: reduce trade cost (enhanced)
+                infra_cost = infrastructure_investment.get('cost_per_city_trillion_yen', 2.0)
+                trade_cost_reduction = infrastructure_investment.get('trade_cost_reduction', 0.03)
+                enhanced_trade_reduction = trade_cost_reduction * 1.5 * weight
+
+                # University: boost productivity (enhanced)
+                uni_cost = university_boost.get('cost_per_city_trillion_yen', 1.0)
+                productivity_boost = university_boost.get('productivity_increase', 0.05)
+                enhanced_productivity = productivity_boost * 1.3 * weight
+
+                # Remote work: allows Tokyo wages with regional living
+                remote_work_adoption = remote_work_policy.get('adoption_rate', 0.15)
+                remote_work_wage_premium = remote_work_policy.get('wage_premium', 0.1)
+
+                # Front-loaded cost calculation
+                base_step_cost = (infra_cost + uni_cost) / 360 * weight
+                step_cost = base_step_cost * investment_multiplier
+
+                if policy_cost_this_step + step_cost <= remaining_budget:
+                    city_policy_boosts[city_name] = {
+                        'trade_cost_reduction': enhanced_trade_reduction,
+                        'productivity_boost': enhanced_productivity,
+                        'remote_work_bonus': remote_work_adoption * remote_work_wage_premium,
+                        'investment_weight': weight,
+                    }
+                    policy_cost_this_step += step_cost
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # === STEP 3: Calculate Market Sizes and Productivity ===
+        total_population = (
+            state.tokyo.population +
+            sum(c.population for c in state.candidate_cities) +
+            state.other_regions_population
+        )
+
+        tokyo_market_size = state.tokyo.population / total_population
+        tokyo_productivity = 1.0 + agglom_strength * tokyo_market_size
+=======
+        # === STEP 3: Calculate Market Sizes and Productivity ===
+        total_population = (
+            state.tokyo.population +
+            sum(c.population for c in state.candidate_cities) +
+            state.other_regions_population
+        )
+
+        tokyo_market_size = state.tokyo.population / total_population
+
+        # Add congestion diseconomy to Tokyo - diminishing returns as concentration increases
+        # When Tokyo share > 30%, congestion starts reducing effective productivity
+        congestion_threshold = 0.30
+        if tokyo_market_size > congestion_threshold:
+            congestion_penalty = 0.3 * (tokyo_market_size - congestion_threshold)
+        else:
+            congestion_penalty = 0.0
+
+        tokyo_productivity = 1.0 + agglom_strength * tokyo_market_size - congestion_penalty
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        for city in state.candidate_cities:  # ← CORRECT: iterate directly over List
+            city_market_size = city.population / total_population
+            city_productivity = 1.0 + agglom_strength * city_market_size
+
+            # Apply policy boosts
+            if city.name in city_policy_boosts:
+                city_productivity *= (1 + city_policy_boosts[city.name]['productivity_boost'])
+                effective_trade_cost = trade_cost - city_policy_boosts[city.name]['trade_cost_reduction']
+            else:
+                effective_trade_cost = trade_cost
+
+            # Wage differential (Tokyo vs this city)
+            wage_gap = (tokyo_productivity - city_productivity) * (1 - effective_trade_cost)
+
+            # Migration: positive = toward Tokyo
+            migration_flow = wage_gap * migration_rate * city.population
+=======
+        for city in state.candidate_cities:  # ← CORRECT: iterate directly over List
+            city_market_size = city.population / total_population
+
+            # Base productivity from own agglomeration
+            city_productivity = 1.0 + agglom_strength * city_market_size
+
+            # Add spillover effect between selected cities (network effect)
+            if city.name in [selected_2nd_name, selected_3rd_name]:
+                other_selected = selected_3rd_name if city.name == selected_2nd_name else selected_2nd_name
+                if other_selected:
+                    other_city = next((c for c in state.candidate_cities if c.name == other_selected), None)
+                    if other_city:
+                        spillover_strength = 0.05  # Network effect between selected cities
+                        spillover = spillover_strength * (other_city.population / total_population)
+                        city_productivity += spillover
+
+            # Apply policy boosts
+            remote_work_effect = 0.0
+            if city.name in city_policy_boosts:
+                boosts = city_policy_boosts[city.name]
+                city_productivity *= (1 + boosts['productivity_boost'])
+                effective_trade_cost = max(0.01, trade_cost - boosts['trade_cost_reduction'])
+                remote_work_effect = boosts.get('remote_work_bonus', 0.0)
+            else:
+                effective_trade_cost = trade_cost
+
+            # Wage differential (Tokyo vs this city)
+            # Remote work effect allows people to earn Tokyo-level wages while living regionally
+            effective_tokyo_productivity = tokyo_productivity * (1 - remote_work_effect)
+            wage_gap = (effective_tokyo_productivity - city_productivity) * (1 - effective_trade_cost)
+
+            # Migration: positive = toward Tokyo
+            # Enhanced migration rate for selected cities (better connectivity attracts more movers)
+            effective_migration_rate = migration_rate
+            if city.name in city_policy_boosts:
+                effective_migration_rate = migration_rate * 1.5
+
+            migration_flow = wage_gap * effective_migration_rate * city.population
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+            migration_flow = np.clip(
+                migration_flow,
+                -city.population * max_migration_share,
+                city.population * max_migration_share
+            )
+=======
+            # Allow slightly more migration for selected cities
+            effective_max_migration = max_migration_share
+            if city.name in city_policy_boosts:
+                effective_max_migration = max_migration_share * 1.2
+
+            migration_flow = np.clip(
+                migration_flow,
+                -city.population * effective_max_migration,
+                city.population * effective_max_migration
+            )
+>>>>>>> REPLACE
+</DIFF>

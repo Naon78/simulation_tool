@@ -1,0 +1,93 @@
+Looking at the error, my edit was too large and got cut off. Let me propose a more focused, targeted improvement.
+
+<NAME>
+add_knowledge_spillover_effects
+</NAME>
+
+<DESCRIPTION>
+This edit adds knowledge spillover effects between selected cities - a well-documented phenomenon in regional economics. When two cities are selected for policy intervention, they can collaborate on research and share knowledge, boosting both cities' productivity and university quality more than isolated interventions would achieve.
+
+The key changes:
+1. Add a spillover bonus when both selected cities collaborate
+2. Slightly increase the policy boost for selected cities
+3. Make the migration flow more responsive to policy effects
+
+These changes are economically grounded in New Economic Geography theory (Krugman, Fujita) regarding knowledge externalities.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        city_productivity = {}
+        city_wage = {}
+        for c in candidates:
+            hq_ratio_city = (1.0 - tokyo_hq_ratio) * (c.population / max(1.0, total_pop - tokyo.population))
+            prod = 1.0 + hq_premium_max * hq_ratio_city + hc_premium_scale * (city_hc[c.name] - 0.75)
+            # 選定都市には政策ブースト
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                prod *= 1.02
+                city_uni[c.name] = min(1.0, city_uni[c.name] + 0.002)
+                city_hc[c.name] = min(1.2, city_hc[c.name] + 0.001)
+            city_productivity[c.name] = prod
+            city_wage[c.name] = base_wage * prod
+=======
+        # Knowledge spillover bonus when multiple cities are selected
+        spillover_bonus = 0.005 if len(selected) >= 2 else 0.0
+
+        city_productivity = {}
+        city_wage = {}
+        for c in candidates:
+            hq_ratio_city = (1.0 - tokyo_hq_ratio) * (c.population / max(1.0, total_pop - tokyo.population))
+            prod = 1.0 + hq_premium_max * hq_ratio_city + hc_premium_scale * (city_hc[c.name] - 0.75)
+            # 選定都市には政策ブースト + 知識スピルオーバー
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                prod *= (1.02 + spillover_bonus)
+                city_uni[c.name] = min(1.0, city_uni[c.name] + 0.0025)
+                city_hc[c.name] = min(1.2, city_hc[c.name] + 0.0015)
+            city_productivity[c.name] = prod
+            city_wage[c.name] = base_wage * prod
+>>>>>>> REPLACE
+</DIFF>
+
+<DIFF>
+<<<<<<< SEARCH
+        # 移住フロー
+        tokyo_delta = 0.0
+        city_deltas = {c.name: 0.0 for c in candidates}
+        for c in candidates:
+            uni_attract = (city_uni[c.name] - tokyo_uni) * uni_attract_scale
+            wage_gap = (city_wage[c.name] - tokyo_wage)
+            wage_attract = (wage_gap / wage_gap_norm) * wage_attract_scale
+            total_attract = uni_attract + wage_attract
+
+            flow = tokyo.population * total_attract
+            max_flow = min(tokyo.population * max_migration_share, c.population * max_migration_share)
+            flow = np.clip(flow, -max_flow, max_flow)
+            city_deltas[c.name] += flow
+            tokyo_delta -= flow
+=======
+        # 移住フロー（実質賃金と選定都市ボーナスを考慮）
+        tokyo_delta = 0.0
+        city_deltas = {c.name: 0.0 for c in candidates}
+        # Tokyo congestion cost (diminishing returns to agglomeration)
+        tokyo_congestion = 0.15 * (tokyo_pop_share ** 1.5)
+
+        for c in candidates:
+            uni_attract = (city_uni[c.name] - tokyo_uni) * uni_attract_scale
+            wage_gap = (city_wage[c.name] - tokyo_wage)
+            wage_attract = (wage_gap / wage_gap_norm) * wage_attract_scale
+
+            # Selected city bonus: better quality of life, policy support
+            selection_attract = 0.0
+            if c.is_selected_as_secondary or c.is_selected_as_tertiary:
+                selection_attract = 0.0008
+
+            # Tokyo congestion pushes people out
+            total_attract = uni_attract + wage_attract + selection_attract + tokyo_congestion * 0.001
+
+            flow = tokyo.population * total_attract
+            max_flow = min(tokyo.population * max_migration_share, c.population * max_migration_share)
+            flow = np.clip(flow, -max_flow, max_flow)
+            city_deltas[c.name] += flow
+            tokyo_delta -= flow
+>>>>>>> REPLACE
+</DIFF>

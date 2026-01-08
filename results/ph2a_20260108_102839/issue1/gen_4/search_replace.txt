@@ -1,0 +1,58 @@
+<NAME>
+city_selection_criteria
+</NAME>
+
+<DESCRIPTION>
+Enhance the city selection criteria to favor cities with potential for innovation and knowledge spillovers. This involves integrating a factor based on the number of patents filed or other innovation indicators, which are crucial for reducing structural lock-in and promoting balanced regional development.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+            scored = []
+            for c in candidates:
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2)
+                scored.append((score, c.name, c.population, c.gdp, c.universities))
+=======
+            innovation_weight = model_params.get('innovation_weight', 0.3)
+            scored = []
+            for c in candidates:
+                innovation_score = c.regional_characteristics.get('innovation_score', 0.0)
+                score = (c.population / 1e6) + (c.gdp / 1e12) + (c.universities * 0.2) + (innovation_score * innovation_weight)
+                scored.append((score, c.name, c.population, c.gdp, c.universities, innovation_score))
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+increase_policy_intensity
+</NAME>
+
+<DESCRIPTION>
+Increase the policy intensity slightly to accelerate the effects of infrastructure, university, and tax incentives. This helps in overcoming structural lock-in by making these regions more attractive more quickly.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        policy_intensity = min(1.0, (state.timestep + 1) / 120.0)
+=======
+        policy_intensity = min(1.0, (state.timestep + 1) / 100.0)
+>>>>>>> REPLACE
+
+</DIFF>
+
+<NAME>
+enhance_firm_adjustment
+</NAME>
+
+<DESCRIPTION>
+Enhance the rate at which firms adjust to new HQ ratios, promoting quicker economic shifts. This helps in dispersing economic activities by aligning firm distribution more rapidly with policy goals.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+        firm_adjustment_rate = model_params.get('firm_adjustment_rate', 0.05)
+=======
+        firm_adjustment_rate = model_params.get('firm_adjustment_rate', 0.07)
+>>>>>>> REPLACE
+
+</DIFF>
